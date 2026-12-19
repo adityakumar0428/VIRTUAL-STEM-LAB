@@ -1,1 +1,1595 @@
 @import "tailwindcss";
+
+html {
+  scroll-behavior: smooth;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  transition:
+    background-color 200ms ease,
+    color 200ms ease;
+}
+
+/* =========================================================
+   GLOBAL THEME BASE
+   ========================================================= */
+
+html[data-theme="dark"],
+body[data-theme="dark"] {
+  background-color: #020b1c;
+  color: #ffffff;
+}
+
+html[data-theme="light"],
+body[data-theme="light"] {
+  background-color: #f8fafc;
+  color: #0f172a;
+}
+
+/* =========================================================
+   LIGHT MODE - EXISTING DARK APP SURFACES
+   These are limited to the project's existing dark utility
+   classes. No global .text-white or aside rules.
+   ========================================================= */
+
+html[data-theme="light"] .bg-\[\#020b1c\] {
+  background-color: #f8fafc !important;
+}
+
+html[data-theme="light"] .bg-\[\#06142d\] {
+  background-color: #ffffff !important;
+}
+
+html[data-theme="light"] .bg-\[\#06142d\]\/80 {
+  background-color: rgba(255, 255, 255, 0.9) !important;
+}
+
+html[data-theme="light"] .bg-\[\#06142d\]\/90 {
+  background-color: rgba(255, 255, 255, 0.95) !important;
+}
+
+html[data-theme="light"] .bg-\[\#071a38\] {
+  background-color: #ffffff !important;
+}
+
+html[data-theme="light"] .bg-\[\#071936\] {
+  background-color: #ffffff !important;
+}
+
+html[data-theme="light"] .bg-\[\#061631\] {
+  background-color: #ffffff !important;
+}
+
+/* =========================================================
+   LIGHT MODE - BORDERS
+   ========================================================= */
+
+html[data-theme="light"] .border-blue-950\/60 {
+  border-color: #dbeafe !important;
+}
+
+html[data-theme="light"] .border-blue-900\/60 {
+  border-color: #dbeafe !important;
+}
+
+html[data-theme="light"] .border-blue-900\/50 {
+  border-color: #e2e8f0 !important;
+}
+
+html[data-theme="light"] .border-blue-800 {
+  border-color: #bfdbfe !important;
+}
+
+/* =========================================================
+   LIGHT MODE - COMMON TEXT
+   ========================================================= */
+
+html[data-theme="light"] .text-slate-500 {
+  color: #64748b !important;
+}
+
+html[data-theme="light"] .text-slate-400 {
+  color: #475569 !important;
+}
+
+html[data-theme="light"] .text-slate-300 {
+  color: #334155 !important;
+}
+
+/* =========================================================
+   LIGHT MODE - COMMON INPUTS
+   ========================================================= */
+
+html[data-theme="light"] input {
+  color: #0f172a;
+}
+
+html[data-theme="light"] input::placeholder {
+  color: #94a3b8;
+}
+
+/* =========================================================
+   IMPORTANT
+   =========================================================
+
+   DO NOT add:
+
+   html[data-theme="light"] .text-white {
+     color: #0f172a !important;
+   }
+
+   DO NOT globally style:
+
+   aside {
+     ...
+   }
+
+   Dashboard has its own <aside>, while Sidebar also has
+   an <aside>. They must remain independent.
+   ========================================================= */
+
+/* =========================================================
+   THEME TRANSITION
+   ========================================================= */
+
+html,
+body {
+  transition:
+    background-color 200ms ease,
+    color 200ms ease;
+}
+
+/* Lab Manual independent scroll areas */
+.lab-manual-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: #155e75 transparent;
+}
+
+.lab-manual-scroll::-webkit-scrollbar {
+  width: 7px;
+}
+
+.lab-manual-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.lab-manual-scroll::-webkit-scrollbar-thumb {
+  background: #155e75;
+  border-radius: 999px;
+}
+
+.lab-manual-scroll::-webkit-scrollbar-thumb:hover {
+  background: #0891b2;
+}
+
+/* Fix password eye icon positioning */
+
+.auth-password-wrap,
+.glass-input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.auth-password-wrap input,
+.glass-input-wrap input {
+  width: 100%;
+  padding-right: 48px;
+}
+
+.auth-show-password,
+.glass-password-toggle {
+  position: absolute;
+  right: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: #0c0c0c;
+  cursor: pointer;
+  z-index: 5;
+}
+
+.auth-show-password svg,
+.glass-password-toggle svg {
+  font-size: 17px;
+}
+
+.google-icon {
+  font-size: 24px;
+  flex-shrink: 0;
+}
+
+
+/* ============================================
+   VIRTUAL STEM LAB - GLASSMORPHISM LOGIN
+   Purple + Teal + Aqua
+============================================ */
+
+.stem-login-page {
+  --stem-cyan: #16e6dc;
+  --stem-purple: #b94dff;
+
+  position: relative;
+  isolation: isolate;
+  min-height: 100vh;
+  padding: 35px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+
+  background:
+    radial-gradient(ellipse at 0% 0%, #a33fe1, transparent 35%),
+    radial-gradient(ellipse at 100% 10%, #007e91, transparent 38%),
+    radial-gradient(ellipse at 50% 100%, #29218d, transparent 50%),
+    linear-gradient(125deg, #25115c, #101e59 55%, #063d56);
+
+  color: white;
+  font-family: inherit;
+}
+
+.stem-background-glow {
+  position: absolute;
+  z-index: -1;
+  border-radius: 50%;
+  filter: blur(80px);
+  pointer-events: none;
+}
+
+.glow-one {
+  width: 300px;
+  height: 300px;
+  top: -120px;
+  left: 25%;
+  background: rgba(190, 60, 255, .35);
+}
+
+.glow-two {
+  width: 350px;
+  height: 350px;
+  right: -120px;
+  bottom: -100px;
+  background: rgba(0, 235, 210, .25);
+}
+
+.glow-three {
+  width: 250px;
+  height: 250px;
+  left: -100px;
+  bottom: 10%;
+  background: rgba(100, 80, 255, .3);
+}
+
+/* MAIN LAYOUT */
+
+.stem-login-shell {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  width: min(1400px, 100%);
+  min-height: 790px;
+  overflow: hidden;
+
+  border: 1px solid rgba(255, 255, 255, .22);
+  border-radius: 30px;
+
+  background: rgba(255, 255, 255, .045);
+
+  box-shadow:
+    0 30px 90px rgba(0, 0, 0, .3),
+    inset 0 1px 0 rgba(255, 255, 255, .15);
+
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+}
+
+/* LEFT PANEL */
+
+.stem-promo-panel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-width: 0;
+  padding: 42px 48px 32px;
+
+  background:
+    radial-gradient(circle at 75% 80%, rgba(0, 220, 220, .2), transparent 35%),
+    linear-gradient(145deg, rgba(160, 70, 255, .12), rgba(0, 80, 130, .1));
+}
+
+.stem-brand {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  width: fit-content;
+  color: white;
+  text-decoration: none;
+}
+
+.stem-brand img {
+  width: 53px;
+  height: 53px;
+  object-fit: contain;
+}
+
+.stem-brand span {
+  font-size: 21px;
+  font-weight: 800;
+}
+
+.stem-brand strong {
+  color: var(--stem-cyan);
+}
+
+.stem-brand small {
+  display: block;
+  margin-top: 5px;
+  font-size: 9px;
+  letter-spacing: 3px;
+  opacity: .85;
+}
+
+.stem-promo-content {
+  margin-top: 30px;
+}
+
+.stem-welcome-badge {
+  display: inline-flex;
+  padding: 10px 17px;
+  border: 1px solid rgba(255, 255, 255, .2);
+  border-radius: 30px;
+  background: rgba(255, 255, 255, .13);
+  color: white;
+  font-size: 14px;
+  font-weight: 650;
+}
+
+.stem-promo-content h2 {
+  margin: 24px 0 14px;
+  color: white;
+  font-size: clamp(38px, 4vw, 57px);
+  font-weight: 850;
+  line-height: 1.08;
+  letter-spacing: -2px;
+}
+
+.stem-promo-content h2 span {
+  color: var(--stem-cyan);
+  text-shadow: 0 0 25px rgba(22, 230, 220, .3);
+}
+
+.stem-promo-description {
+  max-width: 440px;
+  color: rgba(255, 255, 255, .8);
+  font-size: 16px;
+  line-height: 1.65;
+}
+
+/* FEATURES */
+
+.stem-feature-list {
+  display: grid;
+  gap: 13px;
+  margin-top: 27px;
+}
+
+.stem-feature {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  color: white;
+  font-size: 14px;
+  font-weight: 650;
+}
+
+.stem-feature-icon {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, .18);
+  border-radius: 13px;
+  background: linear-gradient(135deg, rgba(185, 77, 255, .65), rgba(0, 190, 220, .35));
+  box-shadow: 0 5px 20px rgba(42, 104, 255, .2);
+  color: white;
+  font-size: 20px;
+}
+
+/* STEM ARTWORK */
+
+.stem-artwork {
+  position: relative;
+  height: 225px;
+  max-width: 500px;
+  margin: 20px auto 0;
+}
+
+.art-books {
+  position: absolute;
+  z-index: 2;
+  left: 34%;
+  bottom: 20px;
+  width: 175px;
+  transform: skewY(-5deg);
+}
+
+.art-books div {
+  margin-top: 3px;
+  padding: 8px 11px;
+  border: 1px solid rgba(255, 255, 255, .2);
+  border-radius: 5px;
+  background: linear-gradient(90deg, #4431a5, #2089c9);
+  box-shadow: 0 5px 10px rgba(0, 0, 0, .25);
+  color: white;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.art-books div:nth-child(2) {
+  background: linear-gradient(90deg, #087c94, #13b6b2);
+}
+
+.art-books div:nth-child(3) {
+  background: linear-gradient(90deg, #5b238f, #a43bd0);
+}
+
+.art-laptop {
+  position: absolute;
+  z-index: 3;
+  right: 5%;
+  bottom: 32px;
+  width: 145px;
+  transform: rotate(-7deg);
+}
+
+.laptop-screen {
+  display: grid;
+  height: 100px;
+  place-content: center;
+  border: 5px solid #9dc9ff;
+  border-radius: 12px 12px 5px 5px;
+  background: linear-gradient(145deg, #101a55, #225c9e);
+  box-shadow: 0 0 22px rgba(0, 213, 255, .35);
+  text-align: center;
+}
+
+.laptop-screen span {
+  color: #4ce9ef;
+  font-size: 45px;
+}
+
+.laptop-screen small {
+  color: #d4faff;
+  font-size: 8px;
+  letter-spacing: 2px;
+}
+
+.laptop-base {
+  width: 165px;
+  height: 9px;
+  margin-left: -10px;
+  border-radius: 2px 2px 10px 10px;
+  background: linear-gradient(90deg, #8bbaff, #e0f7ff, #6799df);
+}
+
+.art-flask {
+  position: absolute;
+  z-index: 4;
+  left: 14%;
+  bottom: 27px;
+  width: 43px;
+  height: 76px;
+  overflow: visible;
+  border: 3px solid #a9eaff;
+  border-top: 0;
+  border-radius: 5px 5px 17px 17px;
+  background: linear-gradient(to top, rgba(185, 62, 255, .85) 45%, transparent 46%);
+  filter: drop-shadow(0 0 12px rgba(0, 220, 255, .5));
+}
+
+.flask-neck {
+  position: absolute;
+  width: 18px;
+  height: 24px;
+  top: -20px;
+  left: 9px;
+  border: 3px solid #a9eaff;
+  border-bottom: 0;
+  border-radius: 4px 4px 0 0;
+}
+
+.flask-liquid {
+  position: absolute;
+  top: 37px;
+  left: 3px;
+  right: 3px;
+  height: 2px;
+  background: rgba(255, 255, 255, .7);
+}
+
+.art-microscope {
+  position: absolute;
+  z-index: 3;
+  left: 24%;
+  bottom: 48px;
+  width: 55px;
+  height: 110px;
+  transform: rotate(-24deg);
+}
+
+.microscope-top {
+  position: absolute;
+  top: 0;
+  left: 17px;
+  width: 22px;
+  height: 65px;
+  border: 3px solid #9bdfff;
+  border-radius: 12px;
+  background: linear-gradient(90deg, #2466b7, #a0dcff);
+}
+
+.microscope-body {
+  position: absolute;
+  top: 52px;
+  left: 9px;
+  width: 40px;
+  height: 12px;
+  border-radius: 10px;
+  background: #9bdfff;
+}
+
+.microscope-base {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 60px;
+  height: 10px;
+  border-radius: 50%;
+  background: #6ecfff;
+  box-shadow: 0 0 12px #26dfff;
+}
+
+.art-atom {
+  position: absolute;
+  top: 0;
+  right: 12%;
+  color: rgba(85, 235, 255, .8);
+  font-size: 55px;
+  text-shadow: 0 0 25px #00dfff;
+}
+
+.art-dna {
+  position: absolute;
+  top: 0;
+  left: 48%;
+  color: rgba(68, 225, 255, .65);
+  font-size: 95px;
+  transform: rotate(90deg);
+  text-shadow: 0 0 22px #00dfff;
+}
+
+.art-molecule {
+  position: absolute;
+  top: 40px;
+  left: 8%;
+  width: 65px;
+  height: 65px;
+}
+
+.art-molecule i {
+  position: absolute;
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  background: #39e6e6;
+  box-shadow: 0 0 15px #26dcff;
+}
+
+.art-molecule i:nth-child(1) { left: 0; top: 20px; }
+.art-molecule i:nth-child(2) { left: 35px; top: 0; background: #c36cff; }
+.art-molecule i:nth-child(3) { left: 42px; top: 42px; background: #45cfff; }
+.art-molecule i:nth-child(4) { left: 18px; top: 48px; background: #b45cff; }
+
+.stem-promo-footer {
+  color: rgba(255, 255, 255, .7);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 3px;
+}
+
+.stem-promo-footer span {
+  color: var(--stem-cyan);
+}
+
+/* RIGHT GLASS FORM */
+
+.stem-form-panel {
+  align-self: center;
+  margin: 28px;
+  padding: 50px 52px;
+  border: 1px solid rgba(255, 255, 255, .3);
+  border-radius: 28px;
+
+  background:
+    radial-gradient(circle at 100% 0%, rgba(0, 230, 220, .19), transparent 35%),
+    linear-gradient(145deg, rgba(255, 255, 255, .18), rgba(255, 255, 255, .07));
+
+  box-shadow:
+    0 25px 70px rgba(0, 0, 0, .22),
+    inset 0 1px 1px rgba(255, 255, 255, .3),
+    0 0 25px rgba(100, 180, 255, .12);
+
+  backdrop-filter: blur(28px);
+  -webkit-backdrop-filter: blur(28px);
+  color: white;
+}
+
+.stem-form-heading > span {
+  color: #a5fff5;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 4px;
+}
+
+.stem-form-heading h1 {
+  margin: 14px 0 7px;
+  color: white;
+  font-size: 54px;
+  font-weight: 850;
+  letter-spacing: -2px;
+}
+
+.stem-form-heading h1 strong {
+  color: var(--stem-cyan);
+}
+
+.stem-form-heading p {
+  margin: 0;
+  color: rgba(255, 255, 255, .76);
+  font-size: 15px;
+}
+
+/* INPUTS */
+
+.stem-login-form {
+  margin-top: 35px;
+}
+
+.stem-login-form > label {
+  display: block;
+  margin: 20px 0 9px;
+  color: rgba(255, 255, 255, .95);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.stem-input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 58px;
+  padding: 0 17px;
+  border: 1px solid rgba(255, 255, 255, .32);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, .12);
+  box-shadow: inset 0 1px 5px rgba(255, 255, 255, .06);
+  transition: .25s ease;
+}
+
+.stem-input-wrapper:focus-within {
+  border-color: var(--stem-cyan);
+  background: rgba(255, 255, 255, .17);
+  box-shadow: 0 0 0 3px rgba(22, 230, 220, .12);
+}
+
+.stem-input-icon {
+  flex-shrink: 0;
+  margin-right: 13px;
+  color: #d9ffff;
+  font-size: 19px;
+}
+
+.stem-input-wrapper input {
+  width: 100%;
+  min-width: 0;
+  min-height: 54px;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: white;
+  font: inherit;
+  font-size: 14px;
+  box-shadow: none;
+}
+
+.stem-input-wrapper input::placeholder {
+  color: rgba(255, 255, 255, .62);
+}
+
+.stem-input-wrapper input:focus {
+  outline: none;
+  box-shadow: none;
+}
+
+/* PASSWORD EYE */
+
+.stem-password-toggle {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  margin-left: 8px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--stem-cyan);
+  cursor: pointer;
+  font-size: 17px;
+}
+
+.stem-password-toggle:hover {
+  color: white;
+}
+
+/* REMEMBER / FORGOT */
+
+.stem-login-options {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin: 23px 0 25px;
+  font-size: 13px;
+}
+
+.stem-remember {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: white;
+  cursor: pointer;
+}
+
+.stem-remember input {
+  width: 17px;
+  height: 17px;
+  accent-color: #12d9d0;
+  cursor: pointer;
+}
+
+.stem-login-options a,
+.stem-signup-text a {
+  color: var(--stem-cyan);
+  font-weight: 750;
+  text-decoration: none;
+}
+
+.stem-login-options a:hover,
+.stem-signup-text a:hover {
+  color: white;
+  text-decoration: underline;
+}
+
+/* ERROR */
+
+.stem-login-error {
+  padding: 11px 13px;
+  border: 1px solid rgba(255, 120, 150, .45);
+  border-radius: 10px;
+  background: rgba(255, 70, 110, .13);
+  color: #ffd8e0;
+  font-size: 13px;
+}
+
+/* LOGIN BUTTON */
+
+.stem-login-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 13px;
+  width: 100%;
+  min-height: 60px;
+  border: 1px solid rgba(255, 255, 255, .28);
+  border-radius: 17px;
+  background: linear-gradient(100deg, #b54dff, #5964ff 48%, #00d9c5);
+  box-shadow: 0 10px 28px rgba(79, 106, 255, .3);
+  color: white;
+  font-size: 17px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: .25s ease;
+}
+
+.stem-login-button:hover:not(:disabled) {
+  transform: translateY(-2px);
+  filter: brightness(1.08);
+  box-shadow: 0 14px 34px rgba(0, 220, 210, .25);
+}
+
+.stem-login-button:disabled,
+.stem-google-button:disabled {
+  opacity: .65;
+  cursor: not-allowed;
+}
+
+/* DIVIDER */
+
+.stem-divider {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin: 28px 0 20px;
+}
+
+.stem-divider span {
+  flex: 1;
+  height: 1px;
+  background: rgba(255, 255, 255, .3);
+}
+
+.stem-divider p {
+  margin: 0;
+  color: rgba(255, 255, 255, .75);
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+/* GOOGLE */
+
+.stem-google-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 56px;
+  border: 1px solid rgba(255, 255, 255, .32);
+  border-radius: 16px;
+  background: rgba(155, 149, 149, 0.295);
+  color: rgb(255, 255, 255);
+  font-size: 14px;
+  font-weight: 750;
+  cursor: pointer;
+  transition: .25s ease;
+}
+
+.stem-google-button:hover:not(:disabled) {
+  transform: translateY(-1px);
+  background: rgba(183, 180, 180, 0.458);
+}
+
+.stem-google-icon {
+  font-size: 23px;
+}
+
+/* FOOTER LINKS */
+
+.stem-signup-text {
+  margin: 29px 0 0;
+  color: rgba(255, 255, 255, .82);
+  text-align: center;
+  font-size: 14px;
+}
+
+.stem-home-link {
+  display: block;
+  width: fit-content;
+  margin: 20px auto 0;
+  color: rgba(255, 255, 255, .68);
+  text-decoration: none;
+  font-size: 13px;
+}
+
+.stem-home-link:hover {
+  color: var(--stem-cyan);
+}
+
+/* MOBILE BRAND */
+
+.stem-mobile-brand {
+  display: none;
+}
+
+/* TABLET */
+
+@media (max-width: 1050px) {
+  .stem-promo-panel {
+    padding: 35px 28px;
+  }
+
+  .stem-form-panel {
+    margin: 20px;
+    padding: 40px 28px;
+  }
+
+  .stem-promo-content h2 {
+    font-size: 43px;
+  }
+
+  .stem-artwork {
+    transform: scale(.88);
+    transform-origin: center bottom;
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 760px) {
+  .stem-login-page {
+    min-height: 100svh;
+    padding: 14px;
+    align-items: flex-start;
+    overflow-y: auto;
+  }
+
+  .stem-login-shell {
+    display: block;
+    min-height: auto;
+    border-radius: 23px;
+  }
+
+  .stem-promo-panel {
+    padding: 25px 24px 15px;
+  }
+
+  .stem-promo-content {
+    margin-top: 0;
+  }
+
+  .stem-promo-content h2 {
+    margin-top: 18px;
+    font-size: 37px;
+  }
+
+  .stem-promo-description {
+    font-size: 14px;
+  }
+
+  .stem-feature-list {
+    gap: 9px;
+    margin-top: 20px;
+  }
+
+  .stem-feature-icon {
+    width: 37px;
+    height: 37px;
+  }
+
+  .stem-artwork {
+    display: none;
+  }
+
+  .stem-promo-footer {
+    display: none;
+  }
+
+  .stem-form-panel {
+    margin: 0 12px 14px;
+    padding: 28px 22px;
+    border-radius: 21px;
+  }
+
+  .stem-mobile-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 25px;
+  }
+
+  .stem-mobile-brand img {
+    width: 38px;
+    height: 38px;
+    object-fit: contain;
+  }
+
+  .stem-form-heading h1 {
+    font-size: 43px;
+  }
+
+  .stem-login-form {
+    margin-top: 27px;
+  }
+
+  .stem-login-options {
+    font-size: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stem-login-page *,
+  .stem-login-page *::before,
+  .stem-login-page *::after {
+    transition-duration: .01ms !important;
+    animation-duration: .01ms !important;
+  }
+}
+
+
+/* Fix Chrome / Brave / Edge autofill white background */
+
+.stem-input-wrapper input:-webkit-autofill,
+.stem-input-wrapper input:-webkit-autofill:hover,
+.stem-input-wrapper input:-webkit-autofill:focus,
+.stem-input-wrapper input:-webkit-autofill:active {
+  -webkit-text-fill-color: #ffffff !important;
+  caret-color: #ffffff !important;
+
+  -webkit-box-shadow: 0 0 0 1000px rgba(255, 255, 255, 0) inset !important;
+  box-shadow: 0 0 0 1000px rgba(255, 255, 255, 0) inset !important;
+
+  background-color: transparent !important;
+  border-radius: 10px;
+
+  transition: background-color 9999s ease-out;
+}
+
+/* Keep autofilled input text readable */
+
+.stem-input-wrapper input:autofill {
+  color: #ffffff !important;
+  caret-color: #ffffff !important;
+}
+
+/* Input placeholder */
+
+.stem-input-wrapper input::placeholder {
+  color: rgba(255, 255, 255, 0.65);
+}
+
+
+/* =====================================
+   LOGIN PAGE - COMPACT NORMAL SIZE
+===================================== */
+
+.stem-login-page {
+  min-height: 100vh;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+.stem-login-shell {
+  width: min(1120px, 100%);
+  min-height: 650px;
+  max-height: 760px;
+  border-radius: 25px;
+}
+
+/* Left panel */
+
+.stem-promo-panel {
+  padding: 30px 38px 25px;
+}
+
+.stem-brand img {
+  width: 45px;
+  height: 45px;
+}
+
+.stem-brand span {
+  font-size: 19px;
+}
+
+.stem-promo-content h2 {
+  font-size: 43px;
+  margin: 18px 0 12px;
+}
+
+.stem-promo-description {
+  font-size: 14px;
+}
+
+.stem-feature-list {
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.stem-feature-icon {
+  width: 39px;
+  height: 39px;
+  font-size: 18px;
+}
+
+.stem-artwork {
+  height: 170px;
+  margin-top: 10px;
+}
+
+/* Right panel */
+
+.stem-form-panel {
+  margin: 20px;
+  padding: 35px 38px;
+  border-radius: 23px;
+}
+
+.stem-form-heading h1 {
+  font-size: 45px;
+  margin: 10px 0 6px;
+}
+
+.stem-form-heading p {
+  font-size: 14px;
+}
+
+.stem-login-form {
+  margin-top: 25px;
+}
+
+.stem-login-form > label {
+  margin: 15px 0 7px;
+}
+
+.stem-input-wrapper {
+  min-height: 51px;
+}
+
+.stem-input-wrapper input {
+  min-height: 49px;
+}
+
+.stem-login-options {
+  margin: 18px 0 20px;
+}
+
+.stem-login-button {
+  min-height: 53px;
+}
+
+.stem-divider {
+  margin: 21px 0 16px;
+}
+
+.stem-google-button {
+  min-height: 50px;
+}
+
+.stem-signup-text {
+  margin-top: 22px;
+}
+
+.stem-home-link {
+  margin-top: 14px;
+}
+
+/* Smaller screens */
+
+@media (max-width: 760px) {
+  .stem-login-page {
+    padding: 12px;
+  }
+
+  .stem-login-shell {
+    width: 100%;
+    max-height: none;
+    min-height: auto;
+  }
+
+  .stem-form-panel {
+    margin: 0 12px 14px;
+    padding: 25px 20px;
+  }
+
+  .stem-artwork {
+    display: none;
+  }
+}
+
+
+/* =========================================
+   SIGNUP PAGE - MATCH LOGIN GLASS THEME
+========================================= */
+
+.stem-signup-page {
+  padding-top: 25px;
+  padding-bottom: 25px;
+}
+
+.stem-signup-shell {
+  min-height: 760px;
+  max-height: none;
+  align-items: stretch;
+}
+
+.stem-signup-shell .stem-promo-panel {
+  padding-top: 35px;
+  padding-bottom: 28px;
+}
+
+.stem-signup-shell .stem-promo-content {
+  margin-top: 20px;
+}
+
+.stem-signup-shell .stem-promo-content h2 {
+  font-size: clamp(36px, 3.5vw, 49px);
+}
+
+.stem-signup-shell .stem-artwork {
+  height: 185px;
+  margin-top: 12px;
+}
+
+/* SIGNUP FORM PANEL */
+
+.stem-signup-form-panel {
+  align-self: center;
+  width: calc(100% - 40px);
+  max-width: 590px;
+  margin: 20px auto;
+  padding: 30px 38px;
+  box-sizing: border-box;
+}
+
+.stem-signup-form-panel .stem-form-heading h1 {
+  font-size: 43px;
+  margin: 8px 0 5px;
+}
+
+.stem-signup-form-panel .stem-form-heading p {
+  font-size: 14px;
+}
+
+.stem-signup-form {
+  margin-top: 19px;
+}
+
+.stem-signup-form > label {
+  margin: 12px 0 6px;
+}
+
+.stem-signup-form .stem-input-wrapper {
+  min-height: 47px;
+  border-radius: 13px;
+}
+
+.stem-signup-form .stem-input-wrapper input,
+.stem-signup-form .stem-input-wrapper select {
+  min-height: 45px;
+  font-size: 13px;
+}
+
+/* ROLE SELECT */
+
+.stem-select-wrapper select {
+  width: 100%;
+  min-width: 0;
+  padding: 0 28px 0 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: white;
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+.stem-select-wrapper select option {
+  background: #24245f;
+  color: white;
+}
+
+.stem-select-wrapper::after {
+  content: "⌄";
+  position: absolute;
+  right: 14px;
+  color: #d9ffff;
+  pointer-events: none;
+  font-size: 18px;
+}
+
+.stem-select-wrapper {
+  cursor: pointer;
+}
+
+/* PASSWORD HINT */
+
+.stem-password-hint {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px 12px;
+  margin: 7px 0 3px;
+  color: rgba(190, 255, 245, .85);
+  font-size: 10px;
+}
+
+.stem-password-hint span {
+  white-space: nowrap;
+}
+
+/* SUCCESS MESSAGE */
+
+.stem-signup-success {
+  padding: 11px 13px;
+  border: 1px solid rgba(70, 230, 180, .4);
+  border-radius: 10px;
+  background: rgba(40, 200, 150, .13);
+  color: #c6fff0;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+/* SIGNUP BUTTONS */
+
+.stem-signup-form .stem-login-button {
+  min-height: 52px;
+  margin-top: 15px;
+}
+
+.stem-signup-form .stem-divider {
+  margin: 17px 0 13px;
+}
+
+.stem-signup-form .stem-google-button {
+  min-height: 48px;
+}
+
+.stem-signup-form-panel .stem-signup-text {
+  margin-top: 20px;
+}
+
+.stem-signup-form-panel .stem-home-link {
+  margin-top: 12px;
+}
+
+/* TABLET */
+
+@media (max-width: 1050px) {
+  .stem-signup-shell {
+    min-height: 740px;
+  }
+
+  .stem-signup-form-panel {
+    padding: 27px 25px;
+  }
+
+  .stem-signup-shell .stem-artwork {
+    transform: scale(.9);
+    transform-origin: center bottom;
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 760px) {
+  .stem-signup-page {
+    padding: 12px;
+  }
+
+  .stem-signup-shell {
+    min-height: auto;
+    max-height: none;
+  }
+
+  .stem-signup-shell .stem-promo-panel {
+    padding: 25px 24px 18px;
+  }
+
+  .stem-signup-shell .stem-artwork {
+    display: none;
+  }
+
+  .stem-signup-form-panel {
+    width: auto;
+    max-width: none;
+    margin: 0 12px 14px;
+    padding: 25px 20px;
+  }
+
+  .stem-signup-form-panel .stem-form-heading h1 {
+    font-size: 40px;
+  }
+
+  .stem-password-hint {
+    gap: 5px 9px;
+    font-size: 9px;
+  }
+}
+
+
+/* =====================================
+   SIGNUP PAGE - COMPACT SIZE FIX
+===================================== */
+
+.stem-signup-page {
+  min-height: 100vh;
+  padding: 18px;
+  box-sizing: border-box;
+}
+
+.stem-signup-shell {
+  width: min(1080px, 100%);
+  min-height: 0;
+  max-height: none;
+  align-items: stretch;
+  margin: auto;
+}
+
+/* LEFT PANEL */
+
+.stem-signup-shell .stem-promo-panel {
+  padding: 25px 32px;
+}
+
+.stem-signup-shell .stem-promo-content {
+  margin-top: 12px;
+}
+
+.stem-signup-shell .stem-promo-content h2 {
+  font-size: 39px;
+  line-height: 1.08;
+  margin: 15px 0 10px;
+}
+
+.stem-signup-shell .stem-promo-description {
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.stem-signup-shell .stem-feature-list {
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.stem-signup-shell .stem-feature-icon {
+  width: 36px;
+  height: 36px;
+  font-size: 16px;
+}
+
+.stem-signup-shell .stem-artwork {
+  height: 135px;
+  margin-top: 5px;
+  transform: scale(.85);
+  transform-origin: center bottom;
+}
+
+.stem-signup-shell .stem-promo-footer {
+  font-size: 9px;
+}
+
+/* RIGHT PANEL */
+
+.stem-signup-form-panel {
+  width: calc(100% - 32px);
+  max-width: 520px;
+  margin: 16px auto;
+  padding: 23px 30px;
+  align-self: center;
+  border-radius: 22px;
+  box-sizing: border-box;
+}
+
+.stem-signup-form-panel .stem-form-heading h1 {
+  font-size: 39px;
+  margin: 6px 0 4px;
+}
+
+.stem-signup-form-panel .stem-form-heading > span {
+  font-size: 10px;
+}
+
+.stem-signup-form-panel .stem-form-heading p {
+  font-size: 13px;
+}
+
+/* FORM SPACING */
+
+.stem-signup-form {
+  margin-top: 14px;
+}
+
+.stem-signup-form > label {
+  margin: 9px 0 5px;
+  font-size: 12px;
+}
+
+.stem-signup-form .stem-input-wrapper {
+  min-height: 42px;
+  border-radius: 11px;
+  padding-left: 13px;
+  padding-right: 13px;
+}
+
+.stem-signup-form .stem-input-wrapper input,
+.stem-signup-form .stem-input-wrapper select {
+  min-height: 40px;
+  font-size: 12px;
+}
+
+.stem-signup-form .stem-input-icon {
+  font-size: 16px;
+  margin-right: 10px;
+}
+
+.stem-signup-form .stem-password-toggle {
+  width: 29px;
+  height: 29px;
+  font-size: 14px;
+}
+
+.stem-password-hint {
+  margin-top: 5px;
+  font-size: 9px;
+  gap: 4px 9px;
+}
+
+/* BUTTONS AND LINKS */
+
+.stem-signup-form .stem-login-button {
+  min-height: 47px;
+  margin-top: 11px;
+  font-size: 14px;
+}
+
+.stem-signup-form .stem-divider {
+  margin: 13px 0 11px;
+}
+
+.stem-signup-form .stem-google-button {
+  min-height: 44px;
+  font-size: 13px;
+}
+
+.stem-signup-form-panel .stem-signup-text {
+  margin-top: 15px;
+  font-size: 12px;
+}
+
+.stem-signup-form-panel .stem-home-link {
+  margin-top: 10px;
+  font-size: 11px;
+}
+
+/* TABLET AND MOBILE */
+
+@media (max-width: 760px) {
+  .stem-signup-page {
+    padding: 12px;
+  }
+
+  .stem-signup-shell {
+    width: 100%;
+    min-height: auto;
+  }
+
+  .stem-signup-shell .stem-promo-panel {
+    padding: 22px;
+  }
+
+  .stem-signup-shell .stem-artwork {
+    display: none;
+  }
+
+  .stem-signup-form-panel {
+    width: auto;
+    max-width: none;
+    margin: 0 12px 14px;
+    padding: 23px 19px;
+  }
+
+  .stem-signup-form-panel .stem-form-heading h1 {
+    font-size: 38px;
+  }
+}

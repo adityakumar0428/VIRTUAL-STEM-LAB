@@ -51,11 +51,7 @@ function Wire({
   );
 }
 
-function PowerSupply({
-  voltage,
-}: {
-  voltage: number;
-}) {
+function PowerSupply() {
   return (
     <group position={[-4.7, 0.35, 0]}>
       {/* Main body */}
@@ -1484,7 +1480,7 @@ function Scene({
       </RoundedBox>
 
       {/* Power Supply */}
-      <PowerSupply voltage={voltage} />
+      <PowerSupply />
 
       {/* Resistor */}
       <Resistor resistance={resistance} />

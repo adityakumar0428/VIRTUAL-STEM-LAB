@@ -2,6 +2,7 @@ import { useState } from "react";
 import Sidebar from "../components/Sidebar";
 import OhmLawScene from "../components/OhmLawScene";
 import { calculateOhmsLaw } from "../api";
+import TopNav from "../components/TopNav";
 
 interface Reading {
   id: number;
@@ -142,6 +143,7 @@ const runExperiment = async () => {
       <Sidebar />
 
       <main className="flex-1 overflow-y-auto">
+        <TopNav />
         {/* =====================================================
             HEADER
         ====================================================== */}

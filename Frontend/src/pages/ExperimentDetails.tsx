@@ -1,6 +1,6 @@
 
 import { useEffect, useState } from "react";
-import { Link, useParams } from "react-router-dom";
+import { Link, useNavigate, useParams } from "react-router-dom";
 
 import { getExperimentBySlug } from "../services/experimentService";
 import type { Experiment } from "../types/experiment";
@@ -14,6 +14,7 @@ import {
 
 export default function ExperimentDetails() {
   const { slug } = useParams<{ slug: string }>();
+  const navigate = useNavigate();
 
   const [experiment, setExperiment] =
     useState<Experiment | null>(null);
@@ -82,8 +83,20 @@ export default function ExperimentDetails() {
       setProgressError("");
 
       const result = await startExperiment(experiment.id);
-
       setProgress(result);
+
+      // Open the existing interactive lab after saving progress.
+      const experimentName = `${experiment.slug} ${experiment.title}`.toLowerCase();
+
+      if (experimentName.includes("ohm")) {
+        navigate("/experiments/ohms-law");
+        return;
+      }
+
+      if (experimentName.includes("chemical reaction")) {
+        navigate("/experiments/chemical-reactions");
+        return;
+      }
     } catch (err) {
       setProgressError(
         err instanceof Error

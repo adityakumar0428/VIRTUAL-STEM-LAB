@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Assistant Preview - Virtual STEM Lab</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <style>
+    :root {
+      color-scheme: dark;
+    }
+
+    @keyframes pulse-glow {
+      0%, 100% { opacity: 0.6; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.05); }
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-4px); }
+    }
+
+    @keyframes typing {
+      0% { width: 0; }
+      100% { width: 100%; }
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0; }
+    }
+
+    .animate-float {
+      animation: float 3s ease-in-out infinite;
+    }
+
+    .animate-pulse-glow {
+      animation: pulse-glow 2s ease-in-out infinite;
+    }
+
+    .typing-indicator span {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #22d3ee, #3b82f6);
+      margin: 0 2px;
+      animation: blink 1.4s infinite ease-in-out both;
+    }
+
+    .typing-indicator span:nth-child(1) { animation-delay: -0.32s; }
+    .typing-indicator span:nth-child(2) { animation-delay: -0.16s; }
+
+    .message-enter {
+      animation: slideUp 0.3s ease-out forwards;
+    }
+
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .glass-panel {
+      background: linear-gradient(135deg, rgba(23, 27, 34, 0.95) 0%, rgba(14, 16, 20, 0.98) 100%);
+      backdrop-filter: blur(24px);
+      border: 1px solid rgba(34, 211, 238, 0.15);
+    }
+
+    .glass-panel-light {
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.05) 100%);
+      backdrop-filter: blur(24px);
+      border: 1px solid rgba(34, 211, 238, 0.1);
+    }
+
+    .glow-border {
+      box-shadow:
+        0 0 0 1px rgba(34, 211, 238, 0.15),
+        0 8px 32px rgba(0, 0, 0, 0.4),
+        inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    }
+
+    .glow-border:hover {
+      box-shadow:
+        0 0 0 1px rgba(34, 211, 238, 0.3),
+        0 12px 48px rgba(0, 0, 0, 0.5),
+        inset 0 1px 0 rgba(255, 255, 255, 0.08),
+        0 0 24px rgba(34, 211, 238, 0.1);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #0891b2 0%, #2563eb 100%);
+      box-shadow: 0 4px 20px rgba(8, 145, 178, 0.3);
+    }
+
+    .btn-primary:hover {
+      background: linear-gradient(135deg, #06b6d4 0%, #3b82f6 100%);
+      box-shadow: 0 6px 28px rgba(8, 145, 178, 0.4);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: linear-gradient(135deg, rgba(51, 65, 85, 0.8) 0%, rgba(30, 41, 59, 0.8) 100%);
+      border: 1px solid rgba(34, 211, 238, 0.2);
+    }
+
+    .btn-secondary:hover {
+      background: linear-gradient(135deg, rgba(51, 65, 85, 1) 0%, rgba(30, 41, 59, 1) 100%);
+      border-color: rgba(34, 211, 238, 0.4);
+    }
+
+    .scrollbar-thin::-webkit-scrollbar { width: 6px; }
+    .scrollbar-thin::-webkit-scrollbar-track { background: transparent; }
+    .scrollbar-thin::-webkit-scrollbar-thumb { background: rgba(34, 211, 238, 0.3); border-radius: 3px; }
+    .scrollbar-thin::-webkit-scrollbar-thumb:hover { background: rgba(34, 211, 238, 0.5); }
+
+    .experiment-context-badge {
+      background: linear-gradient(135deg, rgba(8, 145, 178, 0.2) 0%, rgba(37, 99, 235, 0.2) 100%);
+      border: 1px solid rgba(34, 211, 238, 0.3);
+    }
+
+    .suggestion-chip {
+      background: rgba(34, 211, 238, 0.1);
+      border: 1px solid rgba(34, 211, 238, 0.2);
+      transition: all 0.2s ease;
+    }
+
+    .suggestion-chip:hover {
+      background: rgba(34, 211, 238, 0.2);
+      border-color: rgba(34, 211, 238, 0.4);
+      transform: translateY(-1px);
+    }
+  </style>
+</head>
+<body class="bg-[#020617] text-white min-h-screen font-sans antialiased">
+  <!-- Background Atmosphere -->
+  <div class="fixed inset-0 overflow-hidden pointer-events-none">
+    <div class="absolute -top-40 -left-40 h-80 w-80 rounded-full bg-cyan-500/10 blur-3xl animate-float" />
+    <div class="absolute -bottom-40 -right-40 h-96 w-96 rounded-full bg-blue-500/10 blur-3xl animate-float" style="animation-delay: -1.5s" />
+    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 h-[600px] w-[600px] rounded-full bg-gradient-to-r from-cyan-500/5 via-transparent to-blue-500/5 blur-3xl" />
+  </div>
+
+  <!-- Main Layout -->
+  <div class="relative z-10 flex min-h-screen">
+    <!-- Sidebar (simplified) -->
+    <aside class="hidden lg:flex lg:w-64 lg:flex-col lg:border-r lg:border-slate-800/50 lg:bg-[#020817]/80 lg:backdrop-blur-xl">
+      <div class="flex h-16 items-center justify-center border-b border-slate-800/50">
+        <div class="flex items-center gap-2">
+          <div class="flex h-8 w-8 items-center justify-center rounded-xl bg-gradient-to-br from-cyan-500 to-blue-600">
+            <i class="fa-solid fa-flask text-xs text-white" />
+          </div>
+          <span class="font-black text-lg tracking-tight bg-gradient-to-r from-cyan-400 to-blue-400 bg-clip-text text-transparent">Virtual STEM Lab</span>
+        </div>
+      </div>
+      <nav class="flex-1 p-4 space-y-1 overflow-y-auto">
+        <a href="#" class="flex items-center gap-3 rounded-xl bg-cyan-500/10 border border-cyan-500/20 px-3 py-2.5 text-sm font-medium text-cyan-300">
+          <i class="fa-solid fa-robot text-cyan-400" />
+          <span>AI Assistant</span>
+          <span class="ml-auto flex h-5 w-5 items-center justify-center rounded-full bg-cyan-500/20 text-[10px] font-bold text-cyan-400">NEW</span>
+        </a>
+        <a href="#" class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-slate-400 hover:bg-slate-800/50 hover:text-white transition">
+          <i class="fa-solid fa-house text-slate-500" />
+          <span>Dashboard</span>
+        </a>
+        <a href="#" class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-slate-400 hover:bg-slate-800/50 hover:text-white transition">
+          <i class="fa-solid fa-flask text-slate-500" />
+          <span>Experiments</span>
+        </a>
+        <a href="#" class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-slate-400 hover:bg-slate-800/50 hover:text-white transition">
+          <i class="fa-solid fa-book-open text-slate-500" />
+          <span>Lab Manuals</span>
+        </a>
+        <a href="#" class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-slate-400 hover:bg-slate-800/50 hover:text-white transition">
+          <i class="fa-solid fa-chart-line text-slate-500" />
+          <span>Progress</span>
+        </a>
+      </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 flex flex-col min-w-0">
+      <!-- Top Nav -->
+      <header class="flex h-16 items-center justify-between border-b border-slate-800/50 bg-[#020817]/80 backdrop-blur-xl px-4 lg:px-6">
+        <div class="flex items-center gap-4">
+          <h1 class="text-xl font-bold bg-gradient-to-r from-white to-slate-300 bg-clip-text text-transparent">AI Learning Assistant</h1>
+          <span class="hidden sm:inline-flex items-center gap-1.5 rounded-full border border-cyan-500/30 bg-cyan-500/10 px-3 py-1 text-[11px] font-semibold text-cyan-400">
+            <span class="relative flex h-1.5 w-1.5">
+              <span class="absolute inset-0 h-full w-full rounded-full bg-cyan-400 animate-pulse" />
+              <span class="absolute inset-0 h-full w-full rounded-full bg-cyan-400" />
+            </span>
+            Assistant Active
+          </span>
+        </div>
+        <div class="flex items-center gap-2">
+          <button class="p-2 rounded-xl text-slate-400 hover:bg-slate-800/50 hover:text-white transition" title="Settings">
+            <i class="fa-solid fa-sliders" />
+          </button>
+          <button class="p-2 rounded-xl text-slate-400 hover:bg-slate-800/50 hover:text-white transition" title="Clear Chat">
+            <i class="fa-solid fa-trash" />
+          </button>
+        </div>
+      </header>
+
+      <!-- Chat Area -->
+      <div class="flex-1 flex flex-col overflow-hidden">
+        <!-- Experiment Context Bar (when in experiment) -->
+        <div id="contextBar" class="hidden lg:flex lg:items-center lg:gap-3 lg:border-b lg:border-slate-800/50 lg:bg-gradient-to-r lg:from-cyan-500/5 lg:to-blue-500/5 lg:px-6 lg:py-3">
+          <div class="flex items-center gap-2 experiment-context-badge rounded-xl px-3 py-1.5">
+            <i class="fa-solid fa-bolt text-cyan-400 text-sm" />
+            <span class="text-xs font-medium text-cyan-300">Active Experiment: Ohm's Law</span>
+          </div>
+          <div class="flex items-center gap-1.5 text-xs text-slate-500">
+            <span>V =</span>
+            <span class="font-bold text-yellow-400">10.0 V</span>
+            <span>R =</span>
+            <span class="font-bold text-orange-400">5.0 Ω</span>
+            <span>I =</span>
+            <span class="font-bold text-cyan-400">2.00 A</span>
+          </div>
+          <button id="contextToggle" class="ml-auto flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-medium text-slate-400 hover:bg-white/5 hover:text-slate-300 transition">
+            <i class="fa-solid fa-chevron-up" />
+            <span>Hide Context</span>
+          </button>
+        </div>
+
+        <!-- Messages Container -->
+        <div id="messagesContainer" class="flex-1 overflow-y-auto p-4 lg:p-6 space-y-4 scrollbar-thin">
+          <!-- Welcome Message -->
+          <div class="message-enter flex items-start gap-3" style="animation-delay: 0.1s">
+            <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-cyan-500/20 to-blue-500/20 border border-cyan-500/30">
+              <i class="fa-solid fa-robot text-cyan-400 text-lg" />
+            </div>
+            <div class="flex-1 min-w-0">
+              <div class="glass-panel glow-border rounded-2xl p-4 max-w-2xl">
+                <p class="text-slate-300 leading-relaxed">Welcome to your AI Learning Assistant! I'm here to help you with:</p>
+                <ul class="mt-3 space-y-2 text-sm text-slate-400">
+                  <li class="flex items-center gap-2"><i class="fa-solid fa-check text-cyan-400 text-xs" /> Explaining STEM concepts (Ohm's Law, chemical reactions, biology, etc.)</li>
+                  <li class="flex items-center gap-2"><i class="fa-solid fa-check text-cyan-400 text-xs" /> Guiding you through experiment setup and procedures</li>
+                  <li class="flex items-center gap-2"><i class="fa-solid fa-check text-cyan-400 text-xs" /> Analyzing your data and helping interpret results</li>
+                  <li class="flex items-center gap-2"><i class="fa-solid fa-check text-cyan-400 text-xs" /> Answering questions about your current experiment</li>
+                  <li class="flex items-center gap-2"><i class="fa-solid fa-check text-cyan-400 text-xs" /> Providing hints when you're stuck</li>
+                </ul>
+                <p class="mt-3 text-sm text-slate-500">I can see you're working on <strong class="text-cyan-400">Ohm's Law</strong> with V=10V, R=5Ω. How can I help?</p>
+              </div>
+              <div class="mt-2 flex flex-wrap gap-2">
+                <button class="suggestion-chip rounded-full px-3 py-1.5 text-xs font-medium text-cyan-300 hover:text-cyan-100 transition" data-suggestion="Explain Ohm's Law in simple terms">💡 Explain Ohm's Law</button>
+                <button class="suggestion-chip rounded-full px-3 py-1.5 text-xs font-medium text-cyan-300 hover:text-cyan-100 transition" data-suggestion="What happens if I increase voltage?">📈 Voltage effects</button>
+                <button class="suggestion-chip rounded-full px-3 py-1.5 text-xs font-medium text-cyan-300 hover:text-cyan-100 transition" data-suggestion="Help me understand the V-I graph">📊 Read the graph</button>
+                <button class="suggestion-chip rounded-full px-3 py-1.5 text-xs font-medium text-cyan-300 hover:text-cyan-100 transition" data-suggestion="What's a good resistance value to test?">🔧 Suggest values</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- User Message Example -->
+          <div class="message-enter flex items-start gap-3 justify-end" style="animation-delay: 0.2s">
+            <div class="flex-1 min-w-0">
+              <div class="flex justify-end">
+                <div class="glass-panel glow-border rounded-2xl p-4 max-w-[70%] bg-gradient-to-br from-cyan-500/15 to-blue-500/15 border-cyan-500/30">
+                  <p class="text-white">Can you explain what the slope of the V-I graph represents?</p>
+                </div>
+              </div>
+              <div class="mt-1 flex justify-end">
+                <span class="text-[10px] text-slate-500">Just now</span>
+              </div>
+            </div>
+            <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-slate-700 to-slate-800 border border-slate-700">
+              <i class="fa-solid fa-user text-slate-400 text-lg" />
+            </div>
+          </div>
+
+          <!-- AI Response Example -->
+          <div class="message-enter flex items-start gap-3" style="animation-delay: 0.3s">
+            <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-cyan-500/20 to-blue-500/20 border border-cyan-500/30">
+              <i class="fa-solid fa-robot text-cyan-400 text-lg" />
+            </div>
+            <div class="flex-1 min-w-0">
+              <div class="glass-panel glow-border rounded-2xl p-4 max-w-2xl">
+                <p class="text-slate-300 leading-relaxed">Great question! In your Ohm's Law experiment, the <strong class="text-cyan-400">slope of the V-I graph represents resistance (R)</strong>.</p>
+
+                <div class="mt-4 p-4 rounded-xl bg-gradient-to-br from-cyan-500/5 to-blue-500/5 border border-cyan-500/10">
+                  <p class="text-sm text-cyan-300 font-mono text-center">Slope = ΔV / ΔI = R</p>
+                </div>
+
+                <p class="mt-3 text-sm text-slate-400">Since you're testing with <strong class="text-orange-400">R = 5.0 Ω</strong>, your graph should show a straight line with a slope of 5. The steeper the slope, the higher the resistance. This is why keeping resistance constant while varying voltage gives you a linear relationship!</p>
+
+                <div class="mt-4 p-3 rounded-xl bg-slate-900/50 border border-slate-700/50">
+                  <p class="text-xs text-slate-400"><strong>💡 Pro tip:</strong> Your current data points (2V→0.4A, 5V→1.0A, 10V→2.0A, 15V→3.0A, 20V→4.0A) should form a perfect line through the origin with slope 5.0.</p>
+                </div>
+              </div>
+              <div class="mt-2 flex flex-wrap gap-2">
+                <button class="suggestion-chip rounded-full px-3 py-1.5 text-xs font-medium text-cyan-300 hover:text-cyan-100 transition" data-suggestion="Show me the calculation for 15V">🧮 Calculate 15V</button>
+                <button class="suggestion-chip rounded-full px-3 py-1.5 text-xs font-medium text-cyan-300 hover:text-cyan-100 transition" data-suggestion="What if resistance changes?">🔄 Variable R</button>
+                <button class="suggestion-chip rounded-full px-3 py-1.5 text-xs font-medium text-cyan-300 hover:text-cyan-100 transition" data-suggestion="Explain the graph interpretation">📖 Graph guide</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Typing Indicator (hidden by default) -->
+          <div id="typingIndicator" class="hidden message-enter flex items-start gap-3">
+            <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-cyan-500/20 to-blue-500/20 border border-cyan-500/30">
+              <i class="fa-solid fa-robot text-cyan-400 text-lg" />
+            </div>
+            <div class="glass-panel glow-border rounded-2xl p-4 max-w-2xl">
+              <div class="flex items-center gap-2">
+                <div class="typing-indicator">
+                  <span></span>
+                  <span></span>
+                  <span></span>
+                </div>
+                <span class="text-xs text-slate-500">AI is thinking...</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Input Area -->
+        <div class="border-t border-slate-800/50 bg-[#020817]/80 backdrop-blur-xl p-4 lg:p-6">
+          <!-- Quick Actions -->
+          <div class="mb-4 flex flex-wrap gap-2" id="quickActions">
+            <button class="btn-secondary rounded-xl px-4 py-2 text-sm font-medium text-slate-300 hover:text-white transition" data-action="explain">
+              <i class="fa-solid fa-lightbulb mr-2" /> Explain Concept
+            </button>
+            <button class="btn-secondary rounded-xl px-4 py-2 text-sm font-medium text-slate-300 hover:text-white transition" data-action="analyze">
+              <i class="fa-solid fa-chart-line mr-2" /> Analyze Data
+            </button>
+            <button class="btn-secondary rounded-xl px-4 py-2 text-sm font-medium text-slate-300 hover:text-white transition" data-action="hint">
+              <i class="fa-solid fa-question mr-2" /> Get Hint
+            </button>
+            <button class="btn-secondary rounded-xl px-4 py-2 text-sm font-medium text-slate-300 hover:text-white transition" data-action="troubleshoot">
+              <i class="fa-solid fa-wrench mr-2" /> Troubleshoot
+            </button>
+          </div>
+
+          <!-- Text Input -->
+          <div class="relative">
+            <textarea
+              id="messageInput"
+              rows="1"
+              placeholder="Ask me anything about your experiment, STEM concepts, or data analysis..."
+              class="w-full min-h-[52px] max-h-48 resize-none rounded-2xl border border-slate-700/50 bg-[#0a101a] px-5 py-4 text-sm text-white placeholder:text-slate-500 focus:border-cyan-500/50 focus:outline-none focus:ring-2 focus:ring-cyan-500/20 transition"
+            ></textarea>
+            <div class="absolute right-3 bottom-3 flex items-center gap-2">
+              <button id="attachBtn" class="p-2 rounded-xl text-slate-500 hover:bg-white/5 hover:text-cyan-400 transition" title="Attach data">
+                <i class="fa-solid fa-paperclip" />
+              </button>
+              <button id="voiceBtn" class="p-2 rounded-xl text-slate-500 hover:bg-white/5 hover:text-cyan-400 transition" title="Voice input">
+                <i class="fa-solid fa-microphone" />
+              </button>
+              <button id="sendBtn" class="btn-primary p-2.5 rounded-xl text-white transition" disabled>
+                <i class="fa-solid fa-paper-plane" />
+              </button>
+            </div>
+          </div>
+
+          <div class="mt-3 flex items-center justify-between">
+            <span class="text-[11px] text-slate-500">
+              <i class="fa-solid fa-shield-halved text-cyan-500/50 mr-1" />
+              Your experiment data stays private • Powered by AI
+            </span>
+            <button id="modeToggle" class="flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-[11px] font-medium text-slate-400 hover:bg-white/5 hover:text-slate-300 transition">
+              <i class="fa-solid fa-brain text-cyan-400" />
+              <span>Tutor Mode</span>
+              <i class="fa-solid fa-chevron-down text-xs" />
+            </button>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Floating AI Button (for other pages) -->
+  <div id="floatingAI" class="fixed bottom-6 right-6 z-50 lg:hidden">
+    <button class="relative group flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-cyan-500 to-blue-600 text-white shadow-[0_8px_30px_rgba(8,145,178,0.4)] transition-all duration-300 hover:scale-105 hover:shadow-[0_12px_40px_rgba(8,145,178,0.5)]">
+      <i class="fa-solid fa-robot text-xl" />
+      <span class="absolute -top-1 -right-1 h-5 w-5 rounded-full bg-emerald-500 animate-pulse-glow" />
+    </button>
+  </div>
+
+  <!-- Mode Selector Dropdown -->
+  <div id="modeDropdown" class="hidden fixed z-50">
+    <div class="glass-panel glow-border rounded-2xl p-2 min-w-[180px] shadow-2xl">
+      <button class="mode-option w-full flex items-center gap-3 rounded-xl px-3 py-2 text-sm font-medium text-slate-300 hover:bg-white/5 hover:text-white transition" data-mode="tutor">
+        <i class="fa-solid fa-chalkboard-teacher text-cyan-400 w-5" />
+        <span>Tutor Mode</span>
+        <span class="ml-auto text-[10px] text-slate-500">Default</span>
+      </button>
+      <button class="mode-option w-full flex items-center gap-3 rounded-xl px-3 py-2 text-sm font-medium text-slate-300 hover:bg-white/5 hover:text-white transition" data-mode="socratic">
+        <i class="fa-solid fa-question text-yellow-400 w-5" />
+        <span>Socratic Mode</span>
+        <span class="ml-auto text-[10px] text-slate-500">Guided questions</span>
+      </button>
+      <button class="mode-option w-full flex items-center gap-3 rounded-xl px-3 py-2 text-sm font-medium text-slate-300 hover:bg-white/5 hover:text-white transition" data-mode="expert">
+        <i class="fa-solid fa-flask-vial text-purple-400 w-5" />
+        <span>Expert Mode</span>
+        <span class="ml-auto text-[10px] text-slate-500">Technical depth</span>
+      </button>
+      <button class="mode-option w-full flex items-center gap-3 rounded-xl px-3 py-2 text-sm font-medium text-slate-300 hover:bg-white/5 hover:text-white transition" data-mode="quiz">
+        <i class="fa-solid fa-trophy text-orange-400 w-5" />
+        <span>Quiz Mode</span>
+        <span class="ml-auto text-[10px] text-slate-500">Test knowledge</span>
+      </button>
+    </div>
+  </div>
+
+  <script>
+    // State
+    let currentMode = 'tutor';
+    const messagesContainer = document.getElementById('messagesContainer');
+    const messageInput = document.getElementById('messageInput');
+    const sendBtn = document.getElementById('sendBtn');
+    const typingIndicator = document.getElementById('typingIndicator');
+    const modeToggle = document.getElementById('modeToggle');
+    const modeDropdown = document.getElementById('modeDropdown');
+    const contextBar = document.getElementById('contextBar');
+    const contextToggle = document.getElementById('contextToggle');
+    const floatingAI = document.getElementById('floatingAI');
+    const quickActions = document.getElementById('quickActions');
+
+    // Suggestion chips delegation
+    document.addEventListener('click', (e) => {
+      const chip = e.target.closest('[data-suggestion]');
+      if (chip) {
+        messageInput.value = chip.dataset.suggestion;
+        messageInput.dispatchEvent(new Event('input'));
+        messageInput.focus();
+      }
+    });
+
+    // Quick actions
+    quickActions.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-action]');
+      if (!btn) return;
+      const action = btn.dataset.action;
+      const prompts = {
+        explain: 'Explain the key concept behind this experiment in simple terms',
+        analyze: 'Analyze my current data and tell me what patterns you see',
+        hint: 'Give me a hint for the next step in this experiment',
+        troubleshoot: 'My results don\'t look right. Help me troubleshoot'
+      };
+      messageInput.value = prompts[action];
+      messageInput.dispatchEvent(new Event('input'));
+      messageInput.focus();
+    });
+
+    // Auto-resize textarea
+    messageInput.addEventListener('input', () => {
+      messageInput.style.height = 'auto';
+      messageInput.style.height = Math.min(messageInput.scrollHeight, 192) + 'px';
+      sendBtn.disabled = !messageInput.value.trim();
+    });
+
+    // Send message
+    function sendMessage() {
+      const text = messageInput.value.trim();
+      if (!text) return;
+
+      // Add user message
+      addMessage(text, 'user');
+      messageInput.value = '';
+      messageInput.style.height = 'auto';
+      sendBtn.disabled = true;
+
+      // Show typing indicator
+      typingIndicator.classList.remove('hidden');
+      messagesContainer.scrollTop = messagesContainer.scrollHeight;
+
+      // Simulate AI response
+      setTimeout(() => {
+        typingIndicator.classList.add('hidden');
+        const response = generateResponse(text);
+        addMessage(response, 'assistant');
+        messagesContainer.scrollTop = messagesContainer.scrollHeight;
+      }, 1500 + Math.random() * 1000);
+    }
+
+    sendBtn.addEventListener('click', sendMessage);
+    messageInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' && !e.shiftKey) {
+        e.preventDefault();
+        if (!sendBtn.disabled) sendMessage();
+      }
+    });
+
+    // Add message to chat
+    function addMessage(content, sender) {
+      const div = document.createElement('div');
+      div.className = 'message-enter flex items-start gap-3' + (sender === 'user' ? ' justify-end' : '');
+
+      const time = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+
+      if (sender === 'user') {
+        div.innerHTML = `
+          <div class="flex-1 min-w-0">
+            <div class="flex justify-end">
+              <div class="glass-panel glow-border rounded-2xl p-4 max-w-[70%] bg-gradient-to-br from-cyan-500/15 to-blue-500/15 border-cyan-500/30">
+                <p class="text-white">${escapeHtml(content)}</p>
+              </div>
+            </div>
+            <div class="mt-1 flex justify-end">
+              <span class="text-[10px] text-slate-500">${time}</span>
+            </div>
+          </div>
+          <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-slate-700 to-slate-800 border border-slate-700">
+            <i class="fa-solid fa-user text-slate-400 text-lg" />
+          </div>
+        `;
+      } else {
+        div.innerHTML = `
+          <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-cyan-500/20 to-blue-500/20 border border-cyan-500/30">
+            <i class="fa-solid fa-robot text-cyan-400 text-lg" />
+          </div>
+          <div class="flex-1 min-w-0">
+            <div class="glass-panel glow-border rounded-2xl p-4 max-w-2xl">
+              ${formatResponse(content)}
+            </div>
+            <div class="mt-2 flex flex-wrap gap-2" id="suggestions-${Date.now()}"></div>
+          </div>
+        `;
+      }
+
+      messagesContainer.appendChild(div);
+
+      // Add suggestion chips for assistant messages
+      if (sender === 'assistant') {
+        const suggestionContainer = div.querySelector('[id^="suggestions-"]');
+        if (suggestionContainer) {
+          const suggestions = getContextualSuggestions(content);
+          suggestions.forEach(s => {
+            const btn = document.createElement('button');
+            btn.className = 'suggestion-chip rounded-full px-3 py-1.5 text-xs font-medium text-cyan-300 hover:text-cyan-100 transition';
+            btn.dataset.suggestion = s;
+            btn.textContent = s;
+            suggestionContainer.appendChild(btn);
+          });
+        }
+      }
+    }
+
+    // Generate contextual response
+    function generateResponse(userMessage) {
+      const lower = userMessage.toLowerCase();
+
+      if (lower.includes('slope') || lower.includes('graph') || lower.includes('v-i')) {
+        return `The slope of your V-I graph **equals the resistance (R)**. With your current setting of **R = 5.0 Ω**, every 1 Amp increase in current requires 5 Volts.
+
+Your data points form a perfect line: (0.4A, 2V), (1.0A, 5V), (2.0A, 10V), (3.0A, 15V), (4.0A, 20V). The slope ΔV/ΔI = 5.0 Ω ✓
+
+This linear relationship confirms Ohm's Law: **V = I × R**. The line passes through the origin because when I=0, V=0.`;
+      }
+
+      if (lower.includes('explain') || lower.includes('what is') || lower.includes('ohm')) {
+        return `**Ohm's Law** states that the current through a conductor is directly proportional to the voltage across it, with resistance as the constant of proportionality.
+
+**Formula:** V = I × R
+- **V (Voltage)** = Electrical pressure (Volts)
+- **I (Current)** = Flow of electrons (Amperes)
+- **R (Resistance)** = Opposition to flow (Ohms)
+
+Think of it like water in a pipe: Voltage = water pressure, Current = flow rate, Resistance = pipe narrowness. Your experiment keeps the "pipe" (resistance) constant at 5Ω while varying the "pressure" (voltage).`;
+      }
+
+      if (lower.includes('calculate') || lower.includes('15v') || lower.includes('15 v')) {
+        return `At **15V with R = 5.0 Ω**:
+
+**I = V / R = 15 / 5.0 = 3.00 A**
+
+This matches your 4th data point exactly! The linear relationship holds perfectly:
+- 2V → 0.40A
+- 5V → 1.00A
+- 10V → 2.00A
+- **15V → 3.00A** ← Your point
+- 20V → 4.00A`;
+      }
+
+      if (lower.includes('resistance') || lower.includes('change r') || lower.includes('variable')) {
+        return `If you **change resistance**, the slope of your V-I graph changes:
+
+- **Higher R** (e.g., 10Ω) → Steeper slope → Less current for same voltage
+- **Lower R** (e.g., 2Ω) → Shallower slope → More current for same voltage
+
+Try it! Set R = 10Ω and run the experiment again. You'll see the line rotate clockwise (steeper). At 10V, current would drop from 2.00A to **1.00A**.
+
+This is why resistors are used to control current in circuits!`;
+      }
+
+      if (lower.includes('hint') || lower.includes('stuck') || lower.includes('next')) {
+        return `**Hint for your next step:**
+
+1. **Run the full experiment** (▶ Run Experiment) to auto-collect all 5 data points
+2. **Observe the V-I graph** - it should be a straight line through origin
+3. **Check the observation table** - verify each V/I = 5.0 (your resistance)
+4. **Try changing resistance** to 10Ω and re-run - compare the slopes!
+
+The experiment is designed to let you *discover* the linear relationship yourself. What do you notice about the ratio V/I for each reading?`;
+      }
+
+      if (lower.includes('troubleshoot') || lower.includes('wrong') || lower.includes('error')) {
+        return `**Troubleshooting checklist:**
+
+✅ Circuit switch is ON (● CIRCUIT ON)
+✅ Resistance set to 5.0 Ω (not 0 or negative)
+✅ Voltage range 1-20V (slider works)
+✅ Readings table populates after "Run Experiment"
+
+**Common issues:**
+- **No graph?** Click "Run Experiment" first - it auto-collects 5 voltages
+- **Wrong current?** Check R ≠ 0 (division by zero error)
+- **Points not linear?** Refresh page - backend calculates exact values
+
+Your current live reading: **${2.00}A** at 10V/5Ω ✓ Correct!`;
+      }
+
+      // Default response
+      return `I'm here to help with your **Ohm's Law experiment**! I can see your current settings:
+- **Voltage:** 10.0 V
+- **Resistance:** 5.0 Ω
+- **Current:** 2.00 A (calculated)
+
+Try asking me:
+- "Explain the V-I graph slope"
+- "What happens if I change resistance to 10Ω?"
+- "Analyze my data patterns"
+- "Give me a hint for the next step"
+
+Or use the quick action buttons below!`;
+    }
+
+    // Contextual suggestions based on response
+    function getContextualSuggestions(response) {
+      const lower = response.toLowerCase();
+      if (lower.includes('slope') || lower.includes('graph')) {
+        return ['Calculate 15V', 'What if R changes?', 'Graph interpretation'];
+      }
+      if (lower.includes('resistance') || lower.includes('change r')) {
+        return ['Try R=10Ω', 'Try R=2Ω', 'Explain slope change'];
+      }
+      if (lower.includes('hint') || lower.includes('next step')) {
+        return ['Run experiment', 'Change resistance', 'Read graph'];
+      }
+      return ['Explain Ohm\'s Law', 'Analyze my data', 'Get a hint'];
+    }
+
+    // Format response with markdown-like parsing
+    function formatResponse(text) {
+      return text
+        .replace(/\*\*(.*?)\*\*/g, '<strong class="text-cyan-300">$1</strong>')
+        .replace(/\*(.*?)\*/g, '<em class="text-slate-300">$1</em>')
+        .replace(/`(.*?)`/g, '<code class="bg-slate-800/50 px-1.5 py-0.5 rounded text-cyan-400 text-sm font-mono">$1</code>')
+        .replace(/\n/g, '<br>');
+    }
+
+    function escapeHtml(text) {
+      const div = document.createElement('div');
+      div.textContent = text;
+      return div.innerHTML;
+    }
+
+    // Mode dropdown
+    modeToggle.addEventListener('click', (e) => {
+      e.stopPropagation();
+      modeDropdown.classList.toggle('hidden');
+      const rect = modeToggle.getBoundingClientRect();
+      modeDropdown.style.top = (rect.bottom + 8) + 'px';
+      modeDropdown.style.right = '24px';
+    });
+
+    document.addEventListener('click', () => modeDropdown.classList.add('hidden'));
+    modeDropdown.addEventListener('click', (e) => e.stopPropagation());
+
+    modeDropdown.querySelectorAll('[data-mode]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        currentMode = btn.dataset.mode;
+        modeToggle.querySelector('span').textContent = btn.querySelector('span').textContent;
+        modeDropdown.classList.add('hidden');
+
+        // Add system message
+        const modes = {
+          tutor: '🎓 **Tutor Mode** - Clear explanations with examples',
+          socratic: '❓ **Socratic Mode** - I\'ll guide you with questions',
+          expert: '🔬 **Expert Mode** - Technical depth with derivations',
+          quiz: '🏆 **Quiz Mode** - Test your understanding!'
+        };
+        addMessage(modes[currentMode], 'assistant');
+      });
+    });
+
+    // Context bar toggle
+    let contextVisible = true;
+    contextToggle.addEventListener('click', () => {
+      contextVisible = !contextVisible;
+      contextBar.classList.toggle('hidden');
+      contextToggle.querySelector('i').classList.toggle('fa-chevron-up');
+      contextToggle.querySelector('i').classList.toggle('fa-chevron-down');
+      contextToggle.querySelector('span').textContent = contextVisible ? 'Hide Context' : 'Show Context';
+    });
+
+    // Floating AI button (mobile)
+    floatingAI.addEventListener('click', () => {
+      alert('AI Assistant would open as a full-screen modal on mobile');
+    });
+
+    // Initialize
+    messageInput.focus();
+  </script>
+</body>
+</html>

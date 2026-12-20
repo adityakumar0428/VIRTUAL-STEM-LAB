@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Floating AI Icon Preview</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <style>
+    :root { color-scheme: dark; }
+
+    @keyframes pulse-ring {
+      0% { transform: scale(0.8); opacity: 0.6; }
+      50% { transform: scale(1.3); opacity: 0.2; }
+      100% { transform: scale(0.8); opacity: 0.6; }
+    }
+
+    @keyframes float-gentle {
+      0%, 100% { transform: translateY(0) translateX(0); }
+      25% { transform: translateY(-3px) translateX(1px); }
+      75% { transform: translateY(2px) translateX(-1px); }
+    }
+
+    @keyframes glow-pulse {
+      0%, 100% { box-shadow: 0 0 20px rgba(8, 145, 178, 0.4), 0 0 40px rgba(37, 99, 235, 0.2); }
+      50% { box-shadow: 0 0 30px rgba(8, 145, 178, 0.6), 0 0 60px rgba(37, 99, 235, 0.3); }
+    }
+
+    @keyframes notification-pop {
+      0% { transform: scale(0) translate(50%, -50%); opacity: 0; }
+      50% { transform: scale(1.2) translate(50%, -50%); }
+      100% { transform: scale(1) translate(50%, -50%); opacity: 1; }
+    }
+
+    .floating-btn {
+      animation: float-gentle 4s ease-in-out infinite, glow-pulse 3s ease-in-out infinite;
+    }
+
+    .pulse-ring::before {
+      content: '';
+      position: absolute;
+      inset: -4px;
+      border-radius: inherit;
+      background: linear-gradient(135deg, #0891b2, #2563eb);
+      animation: pulse-ring 2.5s ease-out infinite;
+      z-index: -1;
+      opacity: 0.5;
+    }
+
+    .notification-badge {
+      animation: notification-pop 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .tooltip {
+      opacity: 0;
+      visibility: hidden;
+      transform: translateX(10px);
+      transition: all 0.2s ease;
+    }
+
+    .floating-btn:hover .tooltip {
+      opacity: 1;
+      visibility: visible;
+      transform: translateX(0);
+    }
+
+    .floating-btn:active {
+      animation: none;
+      transform: scale(0.92);
+    }
+
+    /* Expanded state */
+    .expanded-panel {
+      animation: slideIn 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateX(20px) scale(0.95); }
+      to { opacity: 1; transform: translateX(0) scale(1); }
+    }
+  </style>
+</head>
+<body class="bg-[#020617] min-h-screen flex items-center justify-center p-8">
+  <!-- Background atmosphere -->
+  <div class="fixed inset-0 overflow-hidden pointer-events-none">
+    <div class="absolute -top-40 -left-40 h-80 w-80 rounded-full bg-cyan-500/10 blur-3xl" />
+    <div class="absolute -bottom-40 -right-40 h-96 w-96 rounded-full bg-blue-500/10 blur-3xl" />
+  </div>
+
+  <div class="relative z-10 w-full max-w-4xl">
+    <!-- Header -->
+    <div class="text-center mb-12">
+      <h1 class="text-3xl font-black bg-gradient-to-r from-cyan-400 to-blue-400 bg-clip-text text-transparent mb-2">
+        Floating AI Assistant Icon
+      </h1>
+      <p class="text-slate-400">Interactive preview with all states & animations</p>
+    </div>
+
+    <!-- Demo Area - Simulated viewport -->
+    <div class="relative bg-[#020817]/50 border border-slate-800/50 rounded-2xl p-8 min-h-[500px]">
+      <!-- Page content simulation -->
+      <div class="mb-8 p-6 bg-slate-900/50 border border-slate-800 rounded-xl">
+        <div class="flex items-center gap-3 mb-4">
+          <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-cyan-500/10 border border-cyan-500/20">
+            <i class="fa-solid fa-bolt text-cyan-400" />
+          </div>
+          <div>
+            <p class="text-xs font-bold uppercase tracking-wide text-cyan-400">Active Experiment</p>
+            <p class="font-semibold text-white">Ohm's Law Laboratory</p>
+          </div>
+        </div>
+        <div class="grid grid-cols-3 gap-4 text-center">
+          <div class="bg-slate-800/50 rounded-xl p-4">
+            <p class="text-xs text-slate-500">Voltage</p>
+            <p class="text-xl font-bold text-yellow-400">10.0 V</p>
+          </div>
+          <div class="bg-slate-800/50 rounded-xl p-4">
+            <p class="text-xs text-slate-500">Resistance</p>
+            <p class="text-xl font-bold text-orange-400">5.0 Ω</p>
+          </div>
+          <div class="bg-slate-800/50 rounded-xl p-4">
+            <p class="text-xs text-slate-500">Current</p>
+            <p class="text-xl font-bold text-cyan-400">2.00 A</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Floating Button Variants -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+        <!-- Variant 1: Default Floating -->
+        <div class="relative bg-slate-900/30 border border-slate-800 rounded-xl p-6 min-h-[200px] flex items-end justify-end">
+          <div class="relative">
+            <button id="btnDefault" class="floating-btn pulse-ring relative flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-cyan-500 to-blue-600 text-white shadow-[0_8px_30px_rgba(8,145,178,0.4)] transition-all duration-300 hover:scale-105 hover:shadow-[0_12px_40px_rgba(8,145,178,0.5)]">
+              <i class="fa-solid fa-robot text-xl" />
+              <span class="absolute -top-1 -right-1 h-5 w-5 rounded-full bg-emerald-500 notification-badge" />
+            </button>
+            <span class="tooltip absolute right-full mr-4 top-1/2 -translate-y-1/2 whitespace-nowrap rounded-lg bg-slate-900 border border-slate-700 px-3 py-2 text-sm font-medium text-white shadow-lg">
+              AI Assistant <span class="text-cyan-400">●</span> Active
+            </span>
+          </div>
+          <div class="absolute top-4 left-4 text-left">
+            <p class="text-xs font-bold uppercase tracking-wide text-cyan-400 mb-1">Default State</p>
+            <p class="text-sm text-slate-500">Pulse ring + floating animation + notification badge</p>
+          </div>
+        </div>
+
+        <!-- Variant 2: With Notification Dot -->
+        <div class="relative bg-slate-900/30 border border-slate-800 rounded-xl p-6 min-h-[200px] flex items-end justify-end">
+          <div class="relative">
+            <button id="btnNotification" class="floating-btn pulse-ring relative flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-cyan-500 to-blue-600 text-white shadow-[0_8px_30px_rgba(8,145,178,0.4)]">
+              <i class="fa-solid fa-robot text-xl" />
+              <span class="absolute -top-1 -right-1 h-5 w-5 rounded-full bg-red-500 flex items-center justify-center notification-badge">
+                <span class="text-[10px] font-bold text-white">3</span>
+              </span>
+            </button>
+            <span class="tooltip absolute right-full mr-4 top-1/2 -translate-y-1/2 whitespace-nowrap rounded-lg bg-slate-900 border border-slate-700 px-3 py-2 text-sm font-medium text-white shadow-lg">
+              3 new suggestions
+            </span>
+          </div>
+          <div class="absolute top-4 left-4 text-left">
+            <p class="text-xs font-bold uppercase tracking-wide text-cyan-400 mb-1">With Notifications</p>
+            <p class="text-sm text-slate-500">Red badge with count for unread AI suggestions</p>
+          </div>
+        </div>
+
+        <!-- Variant 3: Expanded Panel (Hover/Click) -->
+        <div class="relative bg-slate-900/30 border border-slate-800 rounded-xl p-6 min-h-[200px] md:col-span-2">
+          <div class="flex items-end justify-end">
+            <div class="expanded-panel relative bg-[#0a101a] border border-cyan-500/20 rounded-2xl w-72 overflow-hidden shadow-[0_20px_50px_rgba(0,0,0,0.5)]">
+              <!-- Panel Header -->
+              <div class="flex items-center justify-between border-b border-cyan-500/10 px-4 py-3">
+                <div class="flex items-center gap-3">
+                  <div class="flex h-9 w-9 items-center justify-center rounded-xl bg-cyan-500/10 border border-cyan-500/20">
+                    <i class="fa-solid fa-robot text-cyan-400" />
+                  </div>
+                  <div>
+                    <p class="text-[10px] font-bold uppercase tracking-wide text-cyan-400">AI Assistant</p>
+                    <p class="text-sm font-semibold text-white">Ready to help</p>
+                  </div>
+                </div>
+                <button class="p-1.5 rounded-lg text-slate-500 hover:bg-white/5 hover:text-white transition">
+                  <i class="fa-solid fa-xmark text-sm" />
+                </button>
+              </div>
+
+              <!-- Quick Actions -->
+              <div class="p-3 space-y-2 border-b border-cyan-500/10">
+                <p class="px-3 text-[10px] font-bold uppercase tracking-wide text-slate-500">Quick Actions</p>
+                <div class="grid grid-cols-2 gap-2 px-3">
+                  <button class="quick-action-btn text-left p-2.5 rounded-xl bg-slate-800/50 border border-slate-700 hover:border-cyan-500/50 hover:bg-cyan-500/5 transition flex items-center gap-2">
+                    <i class="fa-solid fa-lightbulb text-cyan-400 text-sm" />
+                    <span class="text-sm font-medium text-slate-300">Explain</span>
+                  </button>
+                  <button class="quick-action-btn text-left p-2.5 rounded-xl bg-slate-800/50 border border-slate-700 hover:border-cyan-500/50 hover:bg-cyan-500/5 transition flex items-center gap-2">
+                    <i class="fa-solid fa-chart-line text-cyan-400 text-sm" />
+                    <span class="text-sm font-medium text-slate-300">Analyze</span>
+                  </button>
+                  <button class="quick-action-btn text-left p-2.5 rounded-xl bg-slate-800/50 border border-slate-700 hover:border-cyan-500/50 hover:bg-cyan-500/5 transition flex items-center gap-2">
+                    <i class="fa-solid fa-question text-cyan-400 text-sm" />
+                    <span class="text-sm font-medium text-slate-300">Hint</span>
+                  </button>
+                  <button class="quick-action-btn text-left p-2.5 rounded-xl bg-slate-800/50 border border-slate-700 hover:border-cyan-500/50 hover:bg-cyan-500/5 transition flex items-center gap-2">
+                    <i class="fa-solid fa-wrench text-cyan-400 text-sm" />
+                    <span class="text-sm font-medium text-slate-300">Fix</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Context -->
+              <div class="p-3 space-y-2 border-b border-cyan-500/10">
+                <p class="px-3 text-[10px] font-bold uppercase tracking-wide text-slate-500">Experiment Context</p>
+                <div class="px-3 bg-cyan-500/5 border border-cyan-500/10 rounded-xl p-3">
+                  <div class="flex items-center gap-2 text-xs mb-2">
+                    <i class="fa-solid fa-bolt text-cyan-400" />
+                    <span class="font-medium text-cyan-300">Ohm's Law</span>
+                    <span class="ml-auto px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 text-[10px] font-bold">Active</span>
+                  </div>
+                  <div class="grid grid-cols-3 gap-2 text-center text-xs">
+                    <div class="bg-slate-800/50 rounded-lg p-2">
+                      <p class="text-slate-500">V</p>
+                      <p class="font-bold text-yellow-400">10.0V</p>
+                    </div>
+                    <div class="bg-slate-800/50 rounded-lg p-2">
+                      <p class="text-slate-500">R</p>
+                      <p class="font-bold text-orange-400">5.0Ω</p>
+                    </div>
+                    <div class="bg-slate-800/50 rounded-lg p-2">
+                      <p class="text-slate-500">I</p>
+                      <p class="font-bold text-cyan-400">2.00A</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Footer -->
+              <div class="px-4 py-3 bg-slate-950/50">
+                <div class="flex items-center justify-between text-[11px]">
+                  <span class="text-slate-500 flex items-center gap-1">
+                    <i class="fa-solid fa-shield-halved text-cyan-500/50" />
+                    Private & Secure
+                  </span>
+                  <span class="font-medium text-cyan-400">Tutor Mode</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Floating button that triggered panel -->
+            <button id="btnExpanded" class="floating-btn pulse-ring ml-4 relative flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-cyan-500 to-blue-600 text-white shadow-[0_8px_30px_rgba(8,145,178,0.4)]">
+              <i class="fa-solid fa-robot text-xl" />
+            </button>
+          </div>
+          <div class="absolute top-4 left-4 text-left">
+            <p class="text-xs font-bold uppercase tracking-wide text-cyan-400 mb-1">Expanded Panel</p>
+            <p class="text-sm text-slate-500">Click/tap opens context-aware panel with quick actions</p>
+          </div>
+        </div>
+
+        <!-- Variant 4: Mobile Bottom Sheet Trigger -->
+        <div class="relative bg-slate-900/30 border border-slate-800 rounded-xl p-6 min-h-[200px] flex items-end justify-center">
+          <div class="relative">
+            <button id="btnMobile" class="floating-btn pulse-ring relative flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-cyan-500 to-blue-600 text-white shadow-[0_8px_30px_rgba(8,145,178,0.4)]">
+              <i class="fa-solid fa-robot text-xl" />
+              <span class="absolute -bottom-2 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-lg bg-slate-900 border border-slate-700 px-3 py-1.5 text-xs font-medium text-white shadow-lg opacity-0 pointer-events-none transition-opacity group-hover:opacity-100">
+                Tap for AI Help
+              </span>
+            </button>
+          </div>
+          <div class="absolute top-4 left-4 text-left">
+            <p class="text-xs font-bold uppercase tracking-wide text-cyan-400 mb-1">Mobile Variant</p>
+            <p class="text-sm text-slate-500">Larger touch target, bottom sheet on tap</p>
+          </div>
+        </div>
+
+        <!-- Variant 5: Inactive/Disabled -->
+        <div class="relative bg-slate-900/30 border border-slate-800 rounded-xl p-6 min-h-[200px] flex items-end justify-end">
+          <div class="relative">
+            <button id="btnInactive" class="relative flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-slate-700 to-slate-800 text-slate-500 border border-slate-700 shadow-[0_4px_15px_rgba(0,0,0,0.3)] cursor-not-allowed">
+              <i class="fa-solid fa-robot text-xl" />
+              <span class="absolute -top-1 -right-1 h-4 w-4 rounded-full bg-slate-600 border-2 border-[#020617]" />
+            </button>
+            <span class="tooltip absolute right-full mr-4 top-1/2 -translate-y-1/2 whitespace-nowrap rounded-lg bg-slate-900 border border-slate-700 px-3 py-2 text-sm font-medium text-white shadow-lg">
+              AI unavailable (offline)
+            </span>
+          </div>
+          <div class="absolute top-4 left-4 text-left">
+            <p class="text-xs font-bold uppercase tracking-wide text-cyan-400 mb-1">Inactive State</p>
+            <p class="text-sm text-slate-500">Muted colors when backend disconnected</p>
+          </div>
+        </div>
+
+        <!-- Variant 6: Processing/Thinking -->
+        <div class="relative bg-slate-900/30 border border-slate-800 rounded-xl p-6 min-h-[200px] flex items-end justify-end">
+          <div class="relative">
+            <button id="btnThinking" class="floating-btn relative flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-cyan-500 to-blue-600 text-white shadow-[0_8px_30px_rgba(8,145,178,0.4)]">
+              <div class="relative flex h-6 w-6">
+                <div class="absolute inset-0 border-2 border-cyan-300/30 rounded-full" />
+                <div class="absolute inset-0 border-2 border-cyan-300 rounded-full" style="border-right-color: transparent; animation: spin 0.8s linear infinite;" />
+              </div>
+            </button>
+            <span class="tooltip absolute right-full mr-4 top-1/2 -translate-y-1/2 whitespace-nowrap rounded-lg bg-slate-900 border border-slate-700 px-3 py-2 text-sm font-medium text-white shadow-lg">
+              AI is thinking...
+            </span>
+          </div>
+          <div class="absolute top-4 left-4 text-left">
+            <p class="text-xs font-bold uppercase tracking-wide text-cyan-400 mb-1">Processing State</p>
+            <p class="text-sm text-slate-500">Spinner replaces icon during API calls</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Animation Controls -->
+    <div class="mt-8 p-6 bg-slate-900/30 border border-slate-800 rounded-xl">
+      <h3 class="text-lg font-bold text-white mb-4 flex items-center gap-2">
+        <i class="fa-solid fa-sliders text-cyan-400" />
+        Animation Controls
+      </h3>
+      <div class="flex flex-wrap gap-4">
+        <label class="flex items-center gap-2 cursor-pointer">
+          <input type="checkbox" id="toggleFloat" checked class="w-4 h-4 accent-cyan-500 rounded border-slate-700" />
+          <span class="text-sm text-slate-300">Float Animation</span>
+        </label>
+        <label class="flex items-center gap-2 cursor-pointer">
+          <input type="checkbox" id="togglePulse" checked class="w-4 h-4 accent-cyan-500 rounded border-slate-700" />
+          <span class="text-sm text-slate-300">Pulse Ring</span>
+        </label>
+        <label class="flex items-center gap-2 cursor-pointer">
+          <input type="checkbox" id="toggleGlow" checked class="w-4 h-4 accent-cyan-500 rounded border-slate-700" />
+          <span class="text-sm text-slate-300">Glow Pulse</span>
+        </label>
+        <label class="flex items-center gap-2 cursor-pointer">
+          <input type="checkbox" id="toggleBadge" checked class="w-4 h-4 accent-cyan-500 rounded border-slate-700" />
+          <span class="text-sm text-slate-300">Notification Badge</span>
+        </label>
+      </div>
+    </div>
+
+    <!-- Color Variants -->
+    <div class="mt-6 p-6 bg-slate-900/30 border border-slate-800 rounded-xl">
+      <h3 class="text-lg font-bold text-white mb-4 flex items-center gap-2">
+        <i class="fa-solid fa-palette text-cyan-400" />
+        Color Variants (for different subjects)
+      </h3>
+      <div class="flex flex-wrap gap-4">
+        <button class="color-variant relative flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-cyan-500 to-blue-600 text-white shadow-[0_4px_20px_rgba(8,145,178,0.4)]" data-color="physics" title="Physics (Default)">
+          <i class="fa-solid fa-bolt text-xl" />
+        </button>
+        <button class="color-variant relative flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-purple-500 to-fuchsia-600 text-white shadow-[0_4px_20px_rgba(168,85,247,0.4)]" data-color="chemistry" title="Chemistry">
+          <i class="fa-solid fa-flask text-xl" />
+        </button>
+        <button class="color-variant relative flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-600 text-white shadow-[0_4px_20px_rgba(16,185,129,0.4)]" data-color="biology" title="Biology">
+          <i class="fa-solid fa-seedling text-xl" />
+        </button>
+        <button class="color-variant relative flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-orange-500 to-red-600 text-white shadow-[0_4px_20px_rgba(249,115,22,0.4)]" data-color="math" title="Mathematics">
+          <i class="fa-solid fa-calculator text-xl" />
+        </button>
+        <button class="color-variant relative flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-violet-500 to-purple-600 text-white shadow-[0_4px_20px_rgba(139,92,246,0.4)]" data-color="cs" title="Computer Science">
+          <i class="fa-solid fa-code text-xl" />
+        </button>
+      </div>
+      <p class="mt-4 text-sm text-slate-500">Click to preview • Icon changes per subject context</p>
+    </div>
+  </div>
+
+  <script>
+    // Animation toggles
+    const floatAnim = document.getElementById('toggleFloat');
+    const pulseAnim = document.getElementById('togglePulse');
+    const glowAnim = document.getElementById('toggleGlow');
+    const badgeAnim = document.getElementById('toggleBadge');
+
+    const floatingBtns = document.querySelectorAll('.floating-btn');
+    const pulseRings = document.querySelectorAll('.pulse-ring');
+
+    floatAnim.addEventListener('change', () => {
+      floatingBtns.forEach(btn => {
+        if (floatAnim.checked) {
+          btn.style.animation = 'float-gentle 4s ease-in-out infinite, glow-pulse 3s ease-in-out infinite';
+        } else {
+          btn.style.animation = glowAnim.checked ? 'glow-pulse 3s ease-in-out infinite' : 'none';
+        }
+      });
+    });
+
+    pulseAnim.addEventListener('change', () => {
+      pulseRings.forEach(ring => {
+        ring.style.setProperty('--pulse-display', pulseAnim.checked ? 'block' : 'none');
+        const before = ring.querySelector('::before') || ring;
+        ring.style.animation = pulseAnim.checked ? 'pulse-ring 2.5s ease-out infinite' : 'none';
+      });
+      // Re-apply pseudo-element animation via style injection
+      const style = document.getElementById('pulseStyle') || document.createElement('style');
+      style.id = 'pulseStyle';
+      style.textContent = pulseAnim.checked ?
+        '.pulse-ring::before { animation: pulse-ring 2.5s ease-out infinite; }' :
+        '.pulse-ring::before { animation: none; }';
+      document.head.appendChild(style);
+    });
+
+    glowAnim.addEventListener('change', () => {
+      floatingBtns.forEach(btn => {
+        if (glowAnim.checked && floatAnim.checked) {
+          btn.style.animation = 'float-gentle 4s ease-in-out infinite, glow-pulse 3s ease-in-out infinite';
+        } else if (glowAnim.checked) {
+          btn.style.animation = 'glow-pulse 3s ease-in-out infinite';
+        } else if (floatAnim.checked) {
+          btn.style.animation = 'float-gentle 4s ease-in-out infinite';
+        } else {
+          btn.style.animation = 'none';
+        }
+      });
+    });
+
+    badgeAnim.addEventListener('change', () => {
+      const badges = document.querySelectorAll('.notification-badge');
+      badges.forEach(badge => {
+        badge.style.display = badgeAnim.checked ? 'flex' : 'none';
+      });
+    });
+
+    // Color variant preview
+    document.querySelectorAll('.color-variant').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.floating-btn').forEach(fb => {
+          fb.style.background = btn.style.background;
+          fb.style.boxShadow = btn.style.boxShadow;
+        });
+      });
+    });
+
+    // Spin animation for thinking state
+    const spinStyle = document.createElement('style');
+    spinStyle.textContent = '@keyframes spin { to { transform: rotate(360deg); } }';
+    document.head.appendChild(spinStyle);
+
+    // Quick action button hover effects
+    document.querySelectorAll('.quick-action-btn').forEach(btn => {
+      btn.addEventListener('mouseenter', () => {
+        btn.style.transform = 'translateY(-1px)';
+        btn.style.boxShadow = '0 4px 15px rgba(8, 145, 178, 0.2)';
+      });
+      btn.addEventListener('mouseleave', () => {
+        btn.style.transform = 'none';
+        btn.style.boxShadow = 'none';
+      });
+    });
+
+    // Simulate notification pop on load
+    setTimeout(() => {
+      const badge = document.querySelector('#btnDefault .notification-badge');
+      if (badge) {
+        badge.style.animation = 'none';
+        badge.offsetHeight; // trigger reflow
+        badge.style.animation = 'notification-pop 0.3s cubic-bezier(0.34, 1.56, 0.64, 1)';
+      }
+    }, 1000);
+  </script>
+</body>
+</html>

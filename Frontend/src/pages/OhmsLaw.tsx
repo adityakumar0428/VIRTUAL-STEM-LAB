@@ -1,7 +1,6 @@
 import { useState } from "react";
 import Sidebar from "../components/Sidebar";
 import OhmLawScene from "../components/OhmLawScene";
-import { calculateOhmsLaw } from "../api";
 import TopNav from "../components/TopNav";
 
 interface Reading {
@@ -26,39 +25,25 @@ function OhmsLaw() {
    * Creates a complete voltage-current observation set
    * using the currently selected resistance.
    */
-const runExperiment = async () => {
+const runExperiment = () => {
+  // Turn the virtual circuit ON.
   setSwitchOn(true);
   setIsRunning(true);
 
+  // Generate readings locally using Ohm's Law: I = V / R.
+  // No API request is needed for this calculation.
   const experimentVoltages = [2, 5, 10, 15, 20];
 
-  try {
-    const newReadings = await Promise.all(
-      experimentVoltages.map(async (v, index) => {
-        const result = await calculateOhmsLaw(
-          v,
-          resistance
-        );
+  const newReadings: Reading[] = experimentVoltages.map(
+    (v, index) => ({
+      id: Date.now() + index,
+      voltage: v,
+      resistance,
+      current: Number((v / resistance).toFixed(2)),
+    })
+  );
 
-        return {
-          id: Date.now() + index,
-          voltage: result.voltage,
-          resistance: result.resistance,
-          current: result.current,
-        };
-      })
-    );
-
-    setReadings(newReadings);
-  } catch (error) {
-    console.error(
-      "Ohm's Law experiment failed:",
-      error
-    );
-
-    setIsRunning(false);
-    setSwitchOn(false);
-  }
+  setReadings(newReadings);
 };
 
   /*

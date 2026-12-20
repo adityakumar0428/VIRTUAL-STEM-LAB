@@ -79,8 +79,8 @@ function ChemicalReactionsLab() {
                   </p>
                 </div>
                 <div className="flex items-center gap-2 rounded-2xl border border-cyan-500/20 bg-cyan-500/5 p-1">
-                  <button type="button" onClick={() => setMode("guided")} className={`rounded-xl px-4 py-2 text-sm font-bold transition ${mode === "guided" ? "bg-cyan-500 text-slate-950" : "text-slate-400 hover:text-white"}`}>Guided Mode</button>
-                  <button type="button" onClick={() => setMode("explore")} className={`rounded-xl px-4 py-2 text-sm font-bold transition ${mode === "explore" ? "bg-cyan-500 text-slate-950" : "text-slate-400 hover:text-white"}`}>Explore Mode</button>
+                  <button type="button" onClick={() => setMode("guided")} className={`rounded-xl px-4 py-2 text-sm font-bold transition ${mode === "guided" ? "bg-cyan-500 text-slate-950" : isDark ? "text-slate-400 hover:text-white" : "text-slate-600 hover:text-slate-900"}`}>Guided Mode</button>
+                  <button type="button" onClick={() => setMode("explore")} className={`rounded-xl px-4 py-2 text-sm font-bold transition ${mode === "explore" ? "bg-cyan-500 text-slate-950" : isDark ? "text-slate-400 hover:text-white" : "text-slate-600 hover:text-slate-900"}`}>Explore Mode</button>
                 </div>
               </div>
             </div>
@@ -91,14 +91,14 @@ function ChemicalReactionsLab() {
               <div className={`flex items-center justify-between border-b px-5 py-4 ${isDark ? "border-blue-950/70" : "border-blue-100"}`}>
                 <div>
                   <p className="text-sm font-black">3D Virtual Laboratory</p>
-                  <p className="mt-1 text-xs text-slate-500">Drag to rotate • Scroll to zoom • Click equipment to interact</p>
+                  <p className={isDark ? "mt-1 text-xs text-slate-500" : "mt-1 text-xs text-slate-600"}>Drag to rotate • Scroll to zoom • Click equipment to interact</p>
                 </div>
-                <span className={`rounded-full border px-3 py-1.5 text-[10px] font-black uppercase tracking-wider ${experimentComplete ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-400" : "border-slate-700 bg-slate-900/40 text-slate-400"}`}>
+                <span className={`rounded-full border px-3 py-1.5 text-[10px] font-black uppercase tracking-wider ${experimentComplete ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-400" : isDark ? "border-slate-700 bg-slate-900/40 text-slate-400" : "border-slate-200 bg-slate-100 text-slate-600"}`}>
                   {experimentComplete ? "Experiment Complete" : `${completedActions.length}/${steps.length} Steps`}
                 </span>
               </div>
               <div className="p-3 sm:p-4">
-                <ChemicalReactionsScene selectedAction={selectedAction} completedActions={completedActions} onAction={handleAction} reactionActive={reactionActive} />
+                <ChemicalReactionsScene isDark={isDark} selectedAction={selectedAction} completedActions={completedActions} onAction={handleAction} reactionActive={reactionActive} />
               </div>
             </section>
 
@@ -122,7 +122,7 @@ function ChemicalReactionsLab() {
               <section className={`rounded-3xl border p-5 ${isDark ? "border-blue-950/70 bg-[#06142d]" : "border-blue-100 bg-white shadow-sm"}`}>
                 <div className="flex items-center justify-between">
                   <h2 className="font-black">Experiment Steps</h2>
-                  <button type="button" onClick={reset} className="flex items-center gap-2 text-xs font-bold text-slate-500 hover:text-cyan-400"><FontAwesomeIcon icon={faRotateLeft} /> Reset</button>
+                  <button type="button" onClick={reset} className={`flex items-center gap-2 text-xs font-bold hover:text-cyan-400 ${isDark ? "text-slate-500" : "text-slate-600"}`}><FontAwesomeIcon icon={faRotateLeft} /> Reset</button>
                 </div>
                 <div className="mt-4 space-y-2">
                   {steps.map((step, index) => {
@@ -130,8 +130,8 @@ function ChemicalReactionsLab() {
                     const active = mode === "guided" && index === currentStepIndex && !done;
                     return (
                       <div key={step.id} className={`flex items-center gap-3 rounded-2xl border px-3 py-3 transition ${done ? "border-emerald-500/20 bg-emerald-500/5" : active ? "border-cyan-500/30 bg-cyan-500/5" : isDark ? "border-blue-950/50 bg-[#071a38]" : "border-blue-100 bg-slate-50"}`}>
-                        <div className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-xs font-black ${done ? "bg-emerald-500 text-white" : active ? "bg-cyan-500 text-slate-950" : "bg-slate-800 text-slate-400"}`}>{done ? <FontAwesomeIcon icon={faCheck} /> : index + 1}</div>
-                        <div className="min-w-0"><p className="text-sm font-bold">{step.title}</p><p className="mt-0.5 text-[11px] text-slate-500">{done ? "Completed" : active ? "Current step" : "Locked"}</p></div>
+                        <div className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-xs font-black ${done ? "bg-emerald-500 text-white" : active ? "bg-cyan-500 text-slate-950" : isDark ? "bg-slate-800 text-slate-400" : "bg-slate-200 text-slate-600"}`}>{done ? <FontAwesomeIcon icon={faCheck} /> : index + 1}</div>
+                        <div className="min-w-0"><p className="text-sm font-bold">{step.title}</p><p className={isDark ? "mt-0.5 text-[11px] text-slate-500" : "mt-0.5 text-[11px] text-slate-600"}>{done ? "Completed" : active ? "Current step" : "Locked"}</p></div>
                       </div>
                     );
                   })}
@@ -144,11 +144,11 @@ function ChemicalReactionsLab() {
                   {reactionActive ? (
                     <>
                       <p className="font-bold text-emerald-400">Gas evolution observed</p>
-                      <p className="mt-1 text-xs leading-5 text-slate-500">The reaction produces visible bubbles. This prototype treats the observation as evidence of a chemical change.</p>
+                      <p className={isDark ? "mt-1 text-xs leading-5 text-slate-500" : "mt-1 text-xs leading-5 text-slate-600"}>The reaction produces visible bubbles. This prototype treats the observation as evidence of a chemical change.</p>
                     </>
-                  ) : <p className="text-xs leading-5 text-slate-500">Complete the reagent steps to unlock the reaction observation.</p>}
+                  ) : <p className={isDark ? "text-xs leading-5 text-slate-500" : "text-xs leading-5 text-slate-600"}>Complete the reagent steps to unlock the reaction observation.</p>}
                 </div>
-                <button type="button" disabled={!experimentComplete} onClick={() => setResultRecorded(true)} className={`mt-3 w-full rounded-xl px-4 py-3 text-sm font-black transition ${experimentComplete ? "bg-cyan-500 text-slate-950 hover:bg-cyan-400" : "cursor-not-allowed bg-slate-800 text-slate-500"}`}>
+                <button type="button" disabled={!experimentComplete} onClick={() => setResultRecorded(true)} className={`mt-3 w-full rounded-xl px-4 py-3 text-sm font-black transition ${experimentComplete ? "bg-cyan-500 text-slate-950 hover:bg-cyan-400" : isDark ? "cursor-not-allowed bg-slate-800 text-slate-500" : "cursor-not-allowed bg-slate-200 text-slate-500"}`}>
                   {resultRecorded ? "✓ Result Recorded" : "Record Result"}
                 </button>
               </section>

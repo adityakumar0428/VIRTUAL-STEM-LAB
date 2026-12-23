@@ -75,7 +75,7 @@ function ChemicalReactionsLab() {
                   </div>
                   <h1 className="text-3xl font-black tracking-tight lg:text-4xl">Chemical Reactions</h1>
                   <p className={`mt-2 max-w-3xl text-sm leading-6 ${isDark ? "text-slate-400" : "text-slate-600"}`}>
-                    Interactive prototype: observe an acid-base reaction by combining sodium bicarbonate and vinegar in a virtual laboratory.
+                    Perform an interactive acid–base reaction: add sodium bicarbonate and vinegar, then observe carbon dioxide bubbles and foam.
                   </p>
                 </div>
                 <div className="flex items-center gap-2 rounded-2xl border border-cyan-500/20 bg-cyan-500/5 p-1">
